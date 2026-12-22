@@ -1,0 +1,105 @@
+---
+import { Font } from 'astro:assets';
+import { SITE_INDEXABLE } from 'astro:env/server';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { site } from '../config/site';
+import { breadcrumbs, graph, type Crumb } from '../config/structured-data';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** File name in /social/, 1200 by 630 pixels. */
+  socialImage: string;
+  type?: 'website' | 'article' | 'profile';
+  crumbs?: Crumb[];
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  usesGujarati?: boolean;
+}
+
+const {
+  title,
+  description,
+  socialImage,
+  type = 'website',
+  crumbs = [],
+  schema = [],
+  noindex = false,
+  usesGujarati = false,
+} = Astro.props;
+
+const origin = Astro.site!;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const image = new URL(`/social/${socialImage}`, origin).href;
+const trail = [{ name: 'Home', path: '/' }, ...crumbs];
+const nodes = crumbs.length ? [...schema, breadcrumbs(origin, trail)] : schema;
+const hidden = noindex || !SITE_INDEXABLE;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#e4ebe1" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-anek" preload />
+    {usesGujarati && <Font cssVariable="--font-gujarati" />}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    {
+      nodes.length > 0 && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(graph(nodes))} />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    z-index: 10;
+    left: var(--gutter);
+    top: 0;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--ground);
+    transform: translateY(-110%);
+  }
+
+  .skip:focus {
+    transform: translateY(0);
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

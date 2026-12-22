@@ -1,0 +1,52 @@
+---
+/** Circles a few words in pencil, as if someone had just spotted them. */
+---
+
+<span class="ring"
+  ><slot /><svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path
+      vector-effect="non-scaling-stroke"
+      d="M168 12C120 -2 34 2 12 26c-20 24 30 48 92 48 58 0 96-18 90-42C188 10 128 3 74 9"></path>
+  </svg></span
+>
+
+<style>
+  .ring {
+    position: relative;
+    display: inline-block;
+    margin-inline: 0.22em 0.1em;
+    white-space: nowrap;
+  }
+
+  svg {
+    position: absolute;
+    inset: -0.1em -0.26em 0;
+    width: calc(100% + 0.52em);
+    max-width: none;
+    height: calc(100% + 0.16em);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--pencil);
+    stroke-width: clamp(2.5px, 0.3vw, 4px);
+    stroke-linecap: round;
+  }
+
+  /* Lands like a pencil mark. Opacity and transform only, so it costs no repaint. */
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      animation: ring-in 700ms var(--ease-out) 350ms both;
+      transform-origin: 85% 15%;
+    }
+  }
+
+  @keyframes ring-in {
+    from {
+      opacity: 0;
+      transform: scale(1.18) rotate(-3deg);
+    }
+  }
+</style>

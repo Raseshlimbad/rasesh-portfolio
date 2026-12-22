@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PlaceholderArt from './PlaceholderArt.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  level?: 'h2' | 'h3';
+}
+
+const { entry, level: Heading = 'h3' } = Astro.props;
+const { name, title, summary, art, artNote } = entry.data;
+---
+
+<article>
+  <div class="art"><PlaceholderArt {art} note={artNote} /></div>
+  <div class="text">
+    <Heading class="settle"><a href={`/work/${entry.id}/`}>{title}</a></Heading>
+    <p class="name">{name}</p>
+    <p>{summary}</p>
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (width >= 48rem) {
+    article {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    article:nth-of-type(even) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    article:nth-of-type(even) .art {
+      order: 2;
+    }
+  }
+
+  .text {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .text :is(h2, h3) {
+    font-size: var(--text-2xl);
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  /* The whole row is one link target, with one link for screen readers. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .art :global(svg) {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  article:hover .art :global(svg) {
+    transform: scale(1.015);
+  }
+</style>
