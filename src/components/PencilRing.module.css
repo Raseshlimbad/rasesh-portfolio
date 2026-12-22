@@ -1,0 +1,38 @@
+.ring {
+  position: relative;
+  display: inline-block;
+  margin-inline: 0.22em 0.1em;
+  white-space: nowrap;
+}
+
+.ring svg {
+  position: absolute;
+  inset: -0.1em -0.26em 0;
+  width: calc(100% + 0.52em);
+  max-width: none;
+  height: calc(100% + 0.16em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ring path {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: clamp(2.5px, 0.3vw, 4px);
+  stroke-linecap: round;
+}
+
+/* Lands like a pencil mark. Opacity and transform only, so it costs no repaint. */
+@media (prefers-reduced-motion: no-preference) {
+  .ring svg {
+    animation: ring-in 700ms var(--ease-out) 350ms both;
+    transform-origin: 85% 15%;
+  }
+}
+
+@keyframes ring-in {
+  from {
+    opacity: 0;
+    transform: scale(1.18) rotate(-3deg);
+  }
+}

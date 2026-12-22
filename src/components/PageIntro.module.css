@@ -1,0 +1,9 @@
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) var(--space-5);
+}
+
+.intro h1 {
+  max-width: 20ch;
+}

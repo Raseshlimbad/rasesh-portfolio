@@ -1,0 +1,49 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.name,
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.name {
+  font-size: var(--text-l);
+  font-stretch: 85%;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.list {
+  display: flex;
+  gap: clamp(0.85rem, 2.4vw, 2rem);
+}
+
+.link {
+  position: relative;
+  font-stretch: 92%;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.55rem;
+  height: 2px;
+  background: var(--pencil);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.link:hover::after,
+.link[aria-current]::after {
+  transform: scaleX(1);
+}
