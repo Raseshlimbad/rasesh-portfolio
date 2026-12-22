@@ -1,0 +1,144 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import { fixes } from '../data/fixes';
+import Base from '../layouts/Base.astro';
+
+const measures = [
+  { key: 'lcp', name: 'Main content appears', limit: '2.5 s or less' },
+  { key: 'interaction', name: 'Slowest response to a tap', limit: '200 ms or less' },
+  { key: 'cls', name: 'Layout movement', limit: '0.1 or less' },
+  { key: 'bytes', name: 'Size of this page', limit: '300 KB or less' },
+  { key: 'files', name: 'Files loaded', limit: 'None set' },
+];
+---
+
+<Base
+  title="How This Site Performs: Speed, Weight and Fixes"
+  description="Live speed and page weight for this website, measured in your own browser against Google’s Core Web Vitals limits, with a list of what was fixed."
+  socialImage="performance.png"
+  crumbs={[{ name: 'How this site performs', path: '/performance/' }]}
+>
+  <PageIntro heading="How this site performs">
+    <p>
+      An SEO person’s own site should pass their own checks. These figures come from your browser, for
+      this visit. They stay on your device.
+    </p>
+  </PageIntro>
+
+  <section class="wrap" aria-labelledby="visit">
+    <h2 id="visit">Your visit, right now</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">What</th><th scope="col">Limit</th><th scope="col">You</th></tr>
+      </thead>
+      <tbody>
+        {
+          measures.map(({ key, name, limit }) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{limit}</td>
+              <td data-measure={key}>
+                <noscript>Needs JavaScript</noscript>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="note">
+      The first three limits are Google’s “good” thresholds for Core Web Vitals. The size limit is my
+      own. Google judges a site on many real visits, so one visit is only a hint.
+    </p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="fixed">
+    <h2 id="fixed" class="settle">What was fixed here</h2>
+    <ol role="list">
+      {
+        fixes.map(({ found, fix }) => (
+          <li>
+            <h3>{found}</h3>
+            <p>{fix}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>
+
+<script>
+  import { formatBytes, formatTime, observeVisit, type Visit } from '../scripts/site-report';
+
+  const cells: Record<string, (visit: Visit) => string> = {
+    lcp: ({ lcp }) => (lcp === null ? 'No data' : formatTime(lcp)),
+    interaction: ({ slowestInteraction }) =>
+      slowestInteraction === null ? 'Tap here' : formatTime(slowestInteraction),
+    cls: ({ cls }) => (cls === null ? 'No data' : cls.toFixed(2)),
+    bytes: ({ bytes }) => formatBytes(bytes),
+    files: ({ files }) => String(files),
+  };
+
+  observeVisit((visit) => {
+    for (const cell of document.querySelectorAll<HTMLElement>('[data-measure]')) {
+      const text = cells[cell.dataset.measure!]?.(visit) ?? '';
+      if (cell.textContent !== text) cell.textContent = text;
+    }
+  });
+</script>
+
+<style>
+  h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 0.9rem 0.75rem 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.3;
+  }
+
+  tbody tr {
+    /* Two lines on small screens, so late figures don't move the page. */
+    height: 4.25rem;
+  }
+
+  th {
+    font-weight: 500;
+  }
+
+  thead th {
+    font-weight: 640;
+  }
+
+  [data-measure] {
+    font-size: var(--text-l);
+    font-weight: 640;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    max-width: var(--measure);
+    margin-top: var(--space-3);
+    color: var(--ink-soft);
+  }
+
+  ol {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 46rem;
+  }
+
+  h3 {
+    margin-bottom: 0.4rem;
+    font-size: var(--text-l);
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+import Aside from '../components/Aside.astro';
+import ContactBand from '../components/ContactBand.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PlaceholderArt from '../components/PlaceholderArt.astro';
+import { profilePage } from '../config/structured-data';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="About Rasesh Limbad, SEO Freelancer in Ahmedabad"
+  description="Rasesh Limbad is an SEO freelancer in Ahmedabad who trained as an IT engineer and worked as a full-stack developer first. How I think and how I work."
+  socialImage="about.png"
+  type="profile"
+  crumbs={[{ name: 'About', path: '/about/' }]}
+  schema={[profilePage(Astro.site!, '/about/')]}
+  usesGujarati
+>
+  <PageIntro heading="Hello, I’m Rasesh. I’m glad you’re here.">
+    <p>
+      I’m an SEO freelancer in Ahmedabad, India. I’m quiet, curious and very observant, and I like
+      making something creative out of what I notice.
+    </p>
+  </PageIntro>
+
+  <div class="wrap story">
+    <div class="photo"><PlaceholderArt art="portrait" note="a photo of Rasesh" /></div>
+    <div class="prose">
+      <h2>From code to search</h2>
+      <p>
+        I studied information technology in Gandhinagar, then worked as a full-stack developer. After
+        that I took a career break. I’d been thinking about an MBA in marketing.
+      </p>
+      <p>
+        I took a chance on marketing itself instead, and found more ways to communicate with people.
+        I didn’t <Aside id="note-code" word="give up development">
+          When I suggest a change to a website, I’m usually the one who makes it.
+        </Aside>. I still use it.
+      </p>
+
+      <h2>How I decide</h2>
+      <p>
+        I stay calm and don’t hurry. The first question is always whether you need the thing at all.
+        Then I look at the data, and I trust my gut when the data runs out.
+      </p>
+      <p>
+        If I must decide without enough information, I take small steps and watch what happens. Think,
+        work on it, show it, think again.
+      </p>
+
+      <h2>What I care about</h2>
+      <p>
+        Quality over quantity, clear communication, and a relationship that lasts beyond the work.
+        I’m not trying to prove anything to anyone. I want to be skilled in my own space and stay
+        curious.
+      </p>
+      <p data-placeholder>
+        A project or idea that failed, and what Rasesh changed the next time.
+      </p>
+    </div>
+  </div>
+
+  <section class="saying" aria-labelledby="saying">
+    <div class="wrap section">
+      <h2 id="saying">
+        <span lang="gu" class="gujarati">બોલે તેના બોર વેચાય</span>
+        <span lang="gu-Latn" class="latin">Bole tena bor vechay</span>
+      </h2>
+      <p class="lede">
+        A Gujarati saying: the one who calls out sells their berries. It’s how I explain SEO. Good
+        work still has to be seen, and you get to choose what you show.
+      </p>
+    </div>
+  </section>
+
+  <ContactBand heading="Your turn. What are you working on?" />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    gap: var(--space-4) var(--space-5);
+    padding-bottom: var(--space-6);
+  }
+
+  .photo {
+    max-width: 24rem;
+  }
+
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+
+  @media (width >= 60rem) {
+    .story {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    }
+
+    .photo {
+      position: sticky;
+      top: var(--space-3);
+      align-self: start;
+    }
+  }
+
+  .saying {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .saying .lede {
+    margin-top: var(--space-3);
+    color: inherit;
+  }
+
+  .saying span {
+    display: block;
+  }
+
+  .gujarati {
+    font-family: var(--font-gujarati);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  .latin {
+    margin-top: 0.5rem;
+    font-size: var(--text-xl);
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContactBand from '../../components/ContactBand.astro';
+import DataGut from '../../components/DataGut.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PlaceholderArt from '../../components/PlaceholderArt.astro';
+import { article } from '../../config/structured-data';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, index) => ({
+    params: { id: entry.id },
+    props: { entry, next: entries[(index + 1) % entries.length]! },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const path = `/work/${entry.id}/`;
+---
+
+<Base
+  title={data.seoTitle}
+  description={data.description}
+  socialImage={data.socialImage}
+  type="article"
+  crumbs={[
+    { name: 'Work', path: '/work/' },
+    { name: data.name, path },
+  ]}
+  schema={[
+    article(Astro.site!, {
+      title: data.title,
+      description: data.description,
+      path,
+      image: `/social/${data.socialImage}`,
+      published: data.published,
+    }),
+  ]}
+>
+  <nav class="wrap crumbs" aria-label="Breadcrumb">
+    <ol role="list">
+      <li><a href="/work/">Work</a></li>
+      <li aria-current="page">{data.name}</li>
+    </ol>
+  </nav>
+
+  <PageIntro heading={data.title}>
+    <p>{data.summary}</p>
+  </PageIntro>
+
+  <div class="wrap overview">
+    <PlaceholderArt art={data.art} note={data.artNote} />
+    <dl>
+      {
+        data.facts.map(({ label, value }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div class="wrap section prose-wrap">
+    <div class="prose"><Content /></div>
+  </div>
+
+  <section class="decisions" aria-labelledby="decisions">
+    <div class="wrap section">
+      <h2 id="decisions" class="settle">Two sides of a decision</h2>
+      <p class="lede">
+        Data finds the problem. Judgment picks the fix. Switch between them to see both.
+      </p>
+      <div class="list">
+        {data.decisions.map((decision, index) => <DataGut id={`decision-${index}`} {...decision} />)}
+      </div>
+    </div>
+  </section>
+
+  <p class="wrap next">
+    Next project: <a href={`/work/${next.id}/`}>{next.data.title}</a>
+  </p>
+
+  <ContactBand />
+</Base>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: var(--space-3);
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-inline: 0.6rem;
+    color: var(--ink-soft);
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .overview {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  dl {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  dt {
+    font-weight: 640;
+  }
+
+  @media (width >= 60rem) {
+    .overview {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+
+    .prose-wrap {
+      padding-inline-start: calc((100% - var(--measure)) / 3);
+    }
+  }
+
+  .prose-wrap .prose > :global(* + *) {
+    margin-top: var(--space-2);
+  }
+
+  .prose-wrap .prose > :global(* + h2) {
+    margin-top: var(--space-5);
+  }
+
+  .decisions {
+    background: var(--surface);
+  }
+
+  .decisions .lede {
+    margin-top: var(--space-2);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  @media (width >= 60rem) {
+    .list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .next {
+    padding-top: var(--space-5);
+    font-size: var(--text-l);
+  }
+</style>

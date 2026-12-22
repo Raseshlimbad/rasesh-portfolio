@@ -1,0 +1,90 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../config/site';
+import Base from '../layouts/Base.astro';
+
+const helpful = [
+  'The address of your website',
+  'What you’re worried about, or hoping for',
+  'Anything you’ve already tried',
+  'Your deadline, if there is one',
+];
+---
+
+<Base
+  title="Contact Rasesh Limbad | Freelance SEO Projects"
+  description="Tell me about your website and what’s bothering you. I take on freelance SEO projects and remote work from Ahmedabad, India."
+  socialImage="contact.png"
+  crumbs={[{ name: 'Contact', path: '/contact/' }]}
+>
+  <PageIntro heading="Tell me about your site">
+    <p>
+      A few plain sentences are enough. You don’t need the right SEO words, and it’s fine if you’re
+      only wondering.
+    </p>
+  </PageIntro>
+
+  <div class="wrap ways">
+    <section>
+      <h2>Write to me</h2>
+      {
+        site.email ? (
+          <p class="address">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        ) : (
+          <p data-placeholder>The email address Rasesh chooses to make public.</p>
+        )
+      }
+      <p><a class="button" href={site.linkedin} rel="me">Message me on LinkedIn</a></p>
+      <p data-placeholder>How quickly Rasesh normally replies.</p>
+    </section>
+
+    <section>
+      <h2>What helps me help you</h2>
+      <ul>{helpful.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2>Hiring for a role?</h2>
+      <p>
+        My <a href="/resume/">resume</a> takes about 30 seconds to read. My code is on
+        <a href={site.github} rel="me">GitHub</a>.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .ways {
+    display: grid;
+    gap: var(--space-5);
+    padding-bottom: var(--space-6);
+  }
+
+  section {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  .address {
+    font-size: var(--text-xl);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.1rem;
+  }
+
+  @media (width >= 60rem) {
+    .ways {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+</style>
