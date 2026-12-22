@@ -1,0 +1,51 @@
+.story {
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.photo {
+  max-width: 24rem;
+}
+
+.story h2:first-child {
+  margin-top: 0;
+}
+
+@media (width >= 60rem) {
+  .story {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .photo {
+    position: sticky;
+    top: var(--space-3);
+    align-self: start;
+  }
+}
+
+.saying {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.saying :global(.lede) {
+  margin-top: var(--space-3);
+  color: inherit;
+}
+
+.saying span {
+  display: block;
+}
+
+.saying .gujarati {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.saying .latin {
+  margin-top: 0.5rem;
+  font-size: var(--text-xl);
+}
