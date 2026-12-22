@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+.wrangler/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# System files
+.DS_Store
+*.log
