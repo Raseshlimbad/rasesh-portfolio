@@ -1,0 +1,68 @@
+---
+/**
+ * A word that opens a short note. Uses the browser's own popover, so it works
+ * by click, tap and keyboard without any script.
+ */
+interface Props {
+  id: string;
+  word: string;
+}
+
+const { id, word } = Astro.props;
+---
+
+<button type="button" popovertarget={id} style={`anchor-name: --${id}`}>{word}</button><span
+  {id}
+  class="note"
+  popover
+  style={`position-anchor: --${id}`}><slot /></span
+>
+
+<style>
+  button {
+    padding: 0;
+    border: 0;
+    border-bottom: 2px dotted var(--pencil);
+    background: none;
+    line-height: inherit;
+    cursor: help;
+  }
+
+  .note {
+    max-width: min(20rem, 100vw - 2rem);
+    padding: 0.9rem 1.1rem;
+    border: 0;
+    border-left: 3px solid var(--pencil);
+    background: var(--ink);
+    color: var(--ground);
+    font-size: var(--text-s);
+    line-height: 1.45;
+    /* Without anchor positioning the note sits at the bottom of the screen. */
+    inset: auto 1rem 1rem;
+    margin: 0 auto;
+  }
+
+  @supports (position-area: bottom) {
+    .note {
+      inset: auto;
+      margin: 0.5rem 0;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .note {
+      transition:
+        opacity 160ms var(--ease-out),
+        transform 160ms var(--ease-out);
+    }
+
+    @starting-style {
+      .note:popover-open {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+  }
+</style>

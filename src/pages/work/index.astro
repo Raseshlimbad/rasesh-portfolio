@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import ContactBand from '../../components/ContactBand.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PlaceholderArt from '../../components/PlaceholderArt.astro';
+import WorkRow from '../../components/WorkRow.astro';
+import { projects } from '../../data/projects';
+import Base from '../../layouts/Base.astro';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="SEO and Web Development Portfolio | Rasesh Limbad"
+  description="SEO and web development projects by Rasesh Limbad: a website rebrand handled for search, an offline habit app, and three full-stack products."
+  socialImage="work.png"
+  crumbs={[{ name: 'Work', path: '/work/' }]}
+>
+  <PageIntro heading="SEO work, and things I’ve built">
+    <p>
+      Each case study tells you what I noticed, what I changed and what I’d do differently. Where a
+      result isn’t ready to publish, it says so.
+    </p>
+  </PageIntro>
+
+  <div class="wrap cases">{work.map((entry) => <WorkRow {entry} level="h2" />)}</div>
+
+  <section class="wrap section" aria-labelledby="products">
+    <h2 id="products" class="settle">Full-stack products</h2>
+    <ul role="list">
+      {
+        projects.map((project) => (
+          <li>
+            <PlaceholderArt art={project.art} note={`${project.name} on screen`} />
+            <h3>{project.name}</h3>
+            <p class="kind">{project.kind}</p>
+            <p>{project.summary}</p>
+            <p class="stack">{project.stack}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ContactBand />
+</Base>
+
+<style>
+  .cases {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-4) var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  @media (width >= 48rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+
+  h3 {
+    margin-top: var(--space-2);
+  }
+
+  .kind {
+    font-weight: 600;
+  }
+
+  .stack {
+    font-size: var(--text-s);
+    color: var(--ink-soft);
+  }
+</style>

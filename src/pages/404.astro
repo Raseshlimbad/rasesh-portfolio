@@ -1,0 +1,27 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page Not Found | Rasesh Limbad"
+  description="This page doesn’t exist, or it has moved."
+  socialImage="home.png"
+  noindex
+>
+  <PageIntro heading="This page isn’t here">
+    <p>
+      The address may have changed, or it never existed. Broken links are the kind of thing I fix, so
+      if one of mine sent you here, please tell me.
+    </p>
+    <p class="links"><a href="/">Home</a> <a href="/work/">Work</a> <a href="/contact/">Contact</a></p>
+  </PageIntro>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+</style>

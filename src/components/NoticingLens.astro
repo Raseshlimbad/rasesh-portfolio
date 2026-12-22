@@ -1,0 +1,295 @@
+---
+import { faults, type Fault } from '../data/faults';
+import SamplePage from './SamplePage.astro';
+
+const linkText = 'We sell indoor plants and deliver across Leeds. To see them, click here.';
+const byId = Object.fromEntries(faults.map((fault) => [fault.id, fault])) as Record<Fault['id'], Fault>;
+/** Names start with the visible words, so voice control can find the button. */
+const inspect = (id: Fault['id'], visibleText?: string) => ({
+  type: 'button' as const,
+  'data-fault': id,
+  'aria-label': [visibleText, `Inspect the ${byId[id].target}`].filter(Boolean).join('. '),
+  'aria-describedby': `fault-${id}`,
+});
+---
+
+<noticing-lens>
+  <div class="stage" data-stage>
+    <SamplePage>
+      <button slot="title" {...inspect('title', 'Home')}><span class="tab">Home</span></button>
+      <button slot="robots" {...inspect('robots', 'Fern Street')}><span class="brand">Fern Street</span></button>
+      <button slot="heading" {...inspect('heading', 'Welcome to our website')}><span class="big">Welcome to our website</span></button>
+      <button slot="image" {...inspect('image')}>
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <rect width="300" height="300" fill="#a9c2ae"></rect>
+          <rect y="232" width="300" height="68" fill="#8aa791"></rect>
+          <g fill="none" stroke="#1f4a35" stroke-width="13" stroke-linecap="round">
+            <path d="M150 196C148 130 150 92 158 52"></path>
+            <path d="M150 196C128 140 100 112 62 100"></path>
+            <path d="M150 196C176 140 208 118 244 112"></path>
+            <path d="M150 196C122 172 92 164 56 170"></path>
+            <path d="M150 196C180 172 212 168 246 178"></path>
+          </g>
+          <path d="M108 192h84l-11 74h-62z" fill="#f3f7f1"></path>
+        </svg>
+      </button>
+      <button slot="link" {...inspect('link', linkText)}>
+        <span set:html={linkText.replace('click here', '<u>click here</u>')} />
+      </button>
+    </SamplePage>
+
+    <div class="lens" data-lens aria-hidden="true">
+      <div class="source" data-source>
+        <SamplePage>
+          {faults.map((fault) => <code slot={fault.id} data-code={fault.id}>{fault.code}</code>)}
+        </SamplePage>
+      </div>
+    </div>
+  </div>
+
+  <div class="findings">
+    <p class="count" role="status" data-count>Five things are wrong with this page.</p>
+    <p class="hint">
+      Move the lens over it to read the code underneath. You can also tap a part of the page, or use
+      the Tab key.
+    </p>
+    <button type="button" class="all" data-show-all>Show all five</button>
+    <ol role="list" class="notes" data-notes>
+      {
+        faults.map((fault) => (
+          <li id={`fault-${fault.id}`} data-note={fault.id}>
+            <h3>{fault.name}</h3>
+            <p>{fault.problem}</p>
+            <p>
+              <strong>The fix.</strong> {fault.fix}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</noticing-lens>
+
+<script>
+  import '../scripts/noticing-lens';
+</script>
+
+<style>
+  noticing-lens {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (width >= 60rem) {
+    noticing-lens {
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .stage {
+    --lens: 13rem;
+    position: relative;
+    height: clamp(30rem, 26rem + 8vw, 34rem);
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(18 35 27 / 0.35);
+    /* Sideways drags move the lens; vertical swipes still scroll the page. */
+    touch-action: pan-y;
+    contain: layout paint;
+  }
+
+  .stage button {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: var(--space-2) var(--space-3);
+    place-items: center start;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    text-align: left;
+    cursor: crosshair;
+  }
+
+  .stage button:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .stage button[data-found] {
+    box-shadow: inset 0 0 0 2px var(--pencil);
+  }
+
+  .stage [data-fault='title'] {
+    padding-block: 0;
+    background: #cbd8ca;
+    place-items: end start;
+  }
+
+  .tab {
+    padding: 0.45rem 2.5rem 0.3rem 1rem;
+    border-radius: 6px 6px 0 0;
+    background: var(--surface);
+    font-size: var(--text-s);
+    line-height: 1.3;
+  }
+
+  .stage [data-fault='robots'] {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    font-weight: 640;
+  }
+
+  .big {
+    font-size: var(--text-2xl);
+    font-stretch: 85%;
+    font-weight: 640;
+    letter-spacing: -0.018em;
+    line-height: 1.02;
+  }
+
+  .stage [data-fault='image'] {
+    position: relative;
+    padding: 0;
+  }
+
+  .stage [data-fault='image'] svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .lens {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--lens);
+    height: var(--lens);
+    margin: calc(var(--lens) / -2) 0 0 calc(var(--lens) / -2);
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 4px var(--pencil);
+    pointer-events: none;
+    will-change: transform;
+    visibility: hidden;
+  }
+
+  :global(.js) .lens {
+    visibility: visible;
+  }
+
+  /* Same size as the stage, and moved the opposite way to the lens, so the
+     code stays in register with the page underneath. */
+  .source {
+    position: absolute;
+    top: calc(var(--lens) / 2);
+    left: calc(var(--lens) / 2);
+    width: var(--stage-width, 100%);
+    height: var(--stage-height, 100%);
+    color: var(--ground);
+    will-change: transform;
+  }
+
+  code {
+    place-self: center start;
+    /* Narrow enough to read each tag whole inside the lens. */
+    width: 20ch;
+    margin-left: var(--space-3);
+    overflow-wrap: normal;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .findings {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .count {
+    font-size: var(--text-xl);
+    font-stretch: 85%;
+    font-weight: 640;
+    line-height: 1.1;
+  }
+
+  .hint {
+    color: var(--ink-soft);
+  }
+
+  .notes {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .notes li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--pencil);
+  }
+
+  .notes h3 {
+    font-size: var(--text-l);
+  }
+
+  .all {
+    display: none;
+    justify-self: start;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-decoration: underline 2px var(--pencil);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  /* With script, notes share one cell, so finding a fault moves nothing. */
+  :global(.js) noticing-lens:not([data-open]) .notes {
+    gap: 0;
+  }
+
+  :global(.js) noticing-lens:not([data-open]) .notes li {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  :global(.js) noticing-lens:not([data-open]) .notes li[data-current] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  :global(.js) noticing-lens:not([data-open]) .all {
+    display: block;
+  }
+
+  @media (width < 40rem) {
+    .stage {
+      --lens: 11rem;
+    }
+
+    code {
+      margin-left: var(--space-2);
+      font-size: 0.75rem;
+    }
+
+    .stage button {
+      padding-inline: var(--space-2);
+    }
+  }
+</style>

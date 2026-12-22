@@ -1,0 +1,181 @@
+---
+import { getCollection } from 'astro:content';
+import Aside from '../components/Aside.astro';
+import ContactBand from '../components/ContactBand.astro';
+import NoticingLens from '../components/NoticingLens.astro';
+import PencilRing from '../components/PencilRing.astro';
+import WorkRow from '../components/WorkRow.astro';
+import { person, website } from '../config/structured-data';
+import { services } from '../data/services';
+import Base from '../layouts/Base.astro';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Rasesh Limbad | Freelance Technical SEO Consultant, India"
+  description="Freelance technical SEO from someone who can read your code. I find what holds your website back in search, then fix it myself. Based in Ahmedabad, India."
+  socialImage="home.png"
+  schema={[website(Astro.site!), person(Astro.site!)]}
+>
+  <header class="wrap hero">
+    <h1>I find what holds your website back in search, then I <PencilRing>fix it.</PencilRing></h1>
+    <div class="offer">
+      <p class="lede">
+        I’m Rasesh, a freelance technical SEO consultant in Ahmedabad, India. I trained as a
+        developer, so the person who spots the problem is also the person who changes the code.
+      </p>
+      <p class="actions">
+        <a class="button" href="/contact/">Tell me about your site</a>
+        <a class="button button--quiet" href="/work/">See my work</a>
+      </p>
+    </div>
+  </header>
+
+  <section class="wrap look" aria-labelledby="look">
+    <div class="look-intro">
+      <h2 id="look">Look closer</h2>
+      <p class="lede">This is a made-up shop page. It seems fine at first.</p>
+    </div>
+    <NoticingLens />
+  </section>
+
+  <section class="wrap section" aria-labelledby="services">
+    <h2 id="services" class="settle">What I can fix for you</h2>
+    <ul role="list" class="services">
+      {
+        services.map((service) => (
+          <li>
+            <h3>
+              <a href={`/services/#${service.id}`}>{service.name}</a>
+            </h3>
+            <p>{service.short}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section work" aria-labelledby="work">
+    <h2 id="work" class="settle">Two projects, start to finish</h2>
+    {work.map((entry) => <WorkRow {entry} />)}
+    <p><a href="/work/">All projects</a></p>
+  </section>
+
+  <section class="person">
+    <div class="wrap section person-inner">
+      <h2 class="settle">Quiet at first. Paying attention the whole time.</h2>
+      <div class="prose">
+        <p>
+          People close to me say I’m <Aside id="note-quiet" word="quiet">
+            At first, people can read my silence as rude. I’m simply observing.
+          </Aside> and caring, and that I remember tiny things. It helps in this work, where a tiny
+          thing is often the whole problem.
+        </p>
+        <p>
+          I start with three questions. What is this product for? What do its people want? How do
+          they think? Tactics come after that.
+        </p>
+        <p>
+          If I think an idea won’t work, I’ll <Aside id="note-tell" word="tell you">
+            I explain why, with data and experience, and give you time to think. The decision stays
+            yours.
+          </Aside> before you spend money on it.
+        </p>
+        <p><a href="/about/">More about me</a></p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: clamp(2rem, 5vw, 4.5rem) var(--space-5);
+  }
+
+  .hero h1 {
+    max-width: 22ch;
+  }
+
+  .offer {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (width >= 60rem) {
+    .offer {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+  }
+
+  .look {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+
+  .look-intro {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .services {
+    margin-top: var(--space-4);
+  }
+
+  .services li {
+    display: grid;
+    gap: 0.35rem var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .services a:not(:hover) {
+    text-decoration-color: transparent;
+  }
+
+  .services p {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  @media (width >= 60rem) {
+    .services li {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  .work {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: 0;
+  }
+
+  .person {
+    background: var(--surface);
+  }
+
+  .person-inner {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (width >= 60rem) {
+    .person-inner {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import { navigation, site } from '../config/site';
+---
+
+<footer class="footer no-print">
+  <div class="wrap inner">
+    <p class="report" data-site-report>
+      I look after this site the way I would look after yours. Its speed and weight are open to check.
+    </p>
+    <p><a href="/performance/">How this site performs</a></p>
+    <nav aria-label="Footer">
+      <ul role="list">
+        {navigation.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+        <li><a href={site.github} rel="me">GitHub</a></li>
+      </ul>
+    </nav>
+    <p class="small">{site.name}, {site.city}, {site.country}</p>
+  </div>
+</footer>
+
+<script>
+  import { mountFooterReport } from '../scripts/site-report';
+  mountFooterReport();
+</script>
+
+<style>
+  .footer {
+    --pencil: var(--pencil-on-dark);
+    background: var(--ink);
+    color: var(--ground);
+    padding-block: var(--space-5);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .report {
+    max-width: 30ch;
+    /* Room for the longer live sentence, so it never moves what follows. */
+    min-height: 3lh;
+    font-size: var(--text-xl);
+    font-stretch: 85%;
+    line-height: 1.2;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  li a:not(:hover) {
+    text-decoration-color: transparent;
+  }
+
+  .small {
+    font-size: var(--text-s);
+  }
+</style>

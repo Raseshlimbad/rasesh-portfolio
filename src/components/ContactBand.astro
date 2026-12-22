@@ -1,0 +1,28 @@
+---
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'Something on your site not adding up?' } = Astro.props;
+---
+
+<section class="wrap section band no-print">
+  <h2 class="settle">{heading}</h2>
+  <p class="lede">
+    Send me the address and tell me what’s bothering you. I’ll read it properly before I reply.
+  </p>
+  <p><a class="button" href="/contact/">Tell me about your site</a></p>
+</section>
+
+<style>
+  .band {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    max-width: 16ch;
+    font-size: var(--text-3xl);
+    line-height: 1;
+  }
+</style>
