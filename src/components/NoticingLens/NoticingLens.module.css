@@ -1,0 +1,219 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (width >= 60rem) {
+  .root {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.stage {
+  --lens: 13rem;
+  position: relative;
+  height: clamp(30rem, 26rem + 8vw, 34rem);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(18 35 27 / 0.35);
+  /* Sideways drags move the lens; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  contain: layout paint;
+}
+
+.stage button {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: var(--space-2) var(--space-3);
+  place-items: center start;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  cursor: crosshair;
+}
+
+.stage button:focus-visible {
+  outline-offset: -4px;
+}
+
+.stage button[data-found] {
+  box-shadow: inset 0 0 0 2px var(--pencil);
+}
+
+.stage [data-fault='title'] {
+  padding-block: 0;
+  background: #cbd8ca;
+  place-items: end start;
+}
+
+.tab {
+  padding: 0.45rem 2.5rem 0.3rem 1rem;
+  border-radius: 6px 6px 0 0;
+  background: var(--surface);
+  font-size: var(--text-s);
+  line-height: 1.3;
+}
+
+.stage [data-fault='robots'] {
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-weight: 640;
+}
+
+.big {
+  font-size: var(--text-2xl);
+  font-stretch: 85%;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+  line-height: 1.02;
+}
+
+.stage [data-fault='image'] {
+  position: relative;
+  padding: 0;
+}
+
+.stage [data-fault='image'] svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--lens);
+  height: var(--lens);
+  margin: calc(var(--lens) / -2) 0 0 calc(var(--lens) / -2);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px var(--pencil);
+  pointer-events: none;
+  will-change: transform;
+  visibility: hidden;
+}
+
+.lens[data-ready] {
+  visibility: visible;
+}
+
+/* Same size as the stage, and moved the opposite way to the lens, so the
+   code stays in register with the page underneath. */
+.source {
+  position: absolute;
+  top: calc(var(--lens) / 2);
+  left: calc(var(--lens) / 2);
+  width: 100%;
+  height: 100%;
+  color: var(--ground);
+  will-change: transform;
+}
+
+.source code {
+  place-self: center start;
+  /* Narrow enough to read each tag whole inside the lens. */
+  width: 20ch;
+  margin-left: var(--space-3);
+  overflow-wrap: normal;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.findings {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.count {
+  font-size: var(--text-xl);
+  font-stretch: 85%;
+  font-weight: 640;
+  line-height: 1.1;
+}
+
+.hint {
+  color: var(--ink-soft);
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.notes li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-top: var(--space-2);
+  border-top: 2px solid var(--pencil);
+}
+
+.notes h3 {
+  font-size: var(--text-l);
+}
+
+.all {
+  display: none;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline 2px var(--pencil);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (scripting: enabled) {
+  /* With script, notes share one cell, so finding a fault moves nothing. */
+  .root:not([data-open]) .notes {
+    gap: 0;
+  }
+
+  .root:not([data-open]) .notes li {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .root:not([data-open]) .notes li[data-current] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .root:not([data-open]) .all {
+    display: block;
+  }
+}
+
+@media (width < 40rem) {
+  .stage {
+    --lens: 11rem;
+  }
+
+  .source code {
+    margin-left: var(--space-2);
+    font-size: 0.75rem;
+  }
+
+  .stage button {
+    padding-inline: var(--space-2);
+  }
+}

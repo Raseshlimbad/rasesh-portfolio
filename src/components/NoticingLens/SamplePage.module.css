@@ -1,0 +1,43 @@
+/* Fixed rows keep both layers aligned whatever they contain. */
+.page {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template:
+    'title title' 2.75rem
+    'robots robots' 3.75rem
+    'heading image' 1fr
+    'link image' 9.5rem / 1.15fr 1fr;
+}
+
+.page > div {
+  display: grid;
+  min-width: 0;
+}
+
+.title {
+  grid-area: title;
+}
+.robots {
+  grid-area: robots;
+}
+.heading {
+  grid-area: heading;
+}
+.image {
+  grid-area: image;
+}
+.link {
+  grid-area: link;
+}
+
+@media (width < 40rem) {
+  .page {
+    grid-template:
+      'title' 2.75rem
+      'robots' 3.25rem
+      'heading' 6.5rem
+      'image' 1fr
+      'link' 7.5rem / 1fr;
+  }
+}
