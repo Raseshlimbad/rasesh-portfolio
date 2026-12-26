@@ -1,0 +1,73 @@
+.footer {
+  position: relative;
+  margin-top: calc(-1 * var(--curve));
+  padding-block: var(--space-5) var(--space-3);
+  overflow: clip;
+  border-radius: var(--curve) var(--curve) 0 0;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+
+.reach {
+  display: grid;
+  gap: 0.15rem;
+  font-size: var(--text-l);
+  font-weight: 640;
+}
+
+.reach span {
+  color: var(--mint);
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+
+.reach a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+.reach a:hover {
+  color: var(--gold);
+}
+
+.reach:last-child {
+  align-content: start;
+  line-height: 2.75rem;
+}
+
+.reach:last-child span {
+  line-height: 1.5;
+}
+
+/* The name fills the width, so its size follows the page and not the text scale. */
+.name {
+  margin-block: var(--space-4) var(--space-3);
+  color: var(--pink);
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 6.35), 13rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.86;
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid rgb(255 255 255 / 0.2);
+  font-size: var(--text-s);
+}
+
+.end a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}

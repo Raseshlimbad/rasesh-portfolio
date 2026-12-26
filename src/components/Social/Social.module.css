@@ -1,0 +1,228 @@
+.section {
+  padding-bottom: 0;
+  background: var(--gold);
+}
+
+.posts {
+  margin-top: var(--space-4);
+}
+
+.posts ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  gap: clamp(0.4rem, 1.6vw, 1.5rem);
+}
+
+.posts li {
+  display: grid;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.posts b {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+
+/* One bar for each post. */
+.stack i {
+  height: clamp(0.6rem, 0.5rem + 0.35vw, 0.85rem);
+  border-radius: 0.3rem;
+  background: var(--ink);
+  transition: transform 420ms var(--spring) calc(var(--n) * 12ms);
+}
+
+.posts [data-mine] i {
+  background: var(--cobalt);
+}
+
+/* Pointing at a pile lifts it apart, like a hand of cards. */
+.posts li:hover i {
+  transform: translateY(calc(var(--n) * -2px)) scaleX(1.06);
+}
+
+.posts li:active i {
+  transform: translateY(calc(var(--n) * -1px)) scaleX(0.9);
+}
+
+.when {
+  min-height: 2.5em;
+  padding-top: 0.35rem;
+  border-top: 3px solid var(--ink);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, var(--text-s));
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+.posts figcaption {
+  max-width: 44rem;
+  margin-top: var(--space-1);
+}
+
+.sub {
+  max-width: 24ch;
+  margin-top: var(--space-5);
+}
+
+.openings {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.openings li {
+  display: grid;
+  gap: 1rem;
+  align-content: space-between;
+  padding: 1.5rem 1.6rem 1.25rem;
+  border-radius: var(--corner) var(--corner) var(--corner) 0.3rem;
+  background: var(--white);
+}
+
+.openings q {
+  font-size: var(--text-l);
+  font-weight: 640;
+  line-height: 1.28;
+}
+
+.openings span {
+  font-size: var(--text-s);
+}
+
+.cinema {
+  margin-top: var(--space-6);
+  padding-block: var(--space-5) calc(var(--space-5) + var(--curve));
+  overflow: clip;
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.launch {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  align-items: end;
+}
+
+.launch h3 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.launch p {
+  max-width: var(--measure);
+}
+
+.reels {
+  display: grid;
+  gap: 1rem;
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.reel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1rem;
+  padding: 0 var(--gutter);
+}
+
+.reel li {
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--text-s);
+  font-weight: 620;
+}
+
+.reel img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.7rem;
+  transition: transform 500ms var(--spring);
+}
+
+.reel li:hover img {
+  transform: scale(1.05) rotate(-1.5deg);
+}
+
+.reel li:active img {
+  transform: scale(0.95);
+}
+
+@media (min-width: 60rem) {
+  .launch {
+    grid-template-columns: 1fr minmax(0, 28rem);
+  }
+
+  .stack i {
+    height: 1.05rem;
+  }
+
+  .openings {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stack i {
+      animation: drop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* The two rows slide past each other as the page scrolls. */
+    @media (min-width: 48rem) {
+      .reel {
+        display: flex;
+        width: max-content;
+        animation: slide linear both;
+        animation-timeline: view();
+      }
+
+      .reel li {
+        flex: 0 0 clamp(14rem, 23vw, 20rem);
+      }
+
+      .reel[data-back] {
+        animation-name: slide-back;
+      }
+    }
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+@keyframes slide-back {
+  from {
+    transform: translateX(calc(100vw - 100%));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}

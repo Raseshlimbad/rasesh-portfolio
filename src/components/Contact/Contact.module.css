@@ -1,0 +1,76 @@
+.section {
+  background: var(--pink);
+}
+
+.section h2 {
+  font-size: min(18vw, 9.5rem);
+  line-height: 0.88;
+}
+
+.steps {
+  display: grid;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin-top: var(--space-4);
+}
+
+.steps li {
+  padding: clamp(1.3rem, 2vw, 1.8rem);
+  border-radius: var(--corner);
+  background: var(--white);
+}
+
+.steps p {
+  margin-top: 0.35rem;
+}
+
+.email {
+  margin-top: var(--space-5);
+  font-size: clamp(1.25rem, 4.9vw, 4.4rem);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.email a {
+  text-decoration-thickness: 0.06em;
+  transition: text-underline-offset 300ms var(--ease-out);
+}
+
+.email a:hover {
+  text-underline-offset: 0.08em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 60rem) and (max-width: 85rem) {
+  .section :global(.head) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .steps li {
+      animation: slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateY(4rem) rotate(2deg);
+  }
+}

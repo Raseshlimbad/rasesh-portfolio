@@ -1,11 +1,10 @@
 export const site = {
   name: 'Rasesh Limbad',
-  title: 'Rasesh Limbad: SEO, content and social media, Ahmedabad',
+  title: 'Rasesh Limbad: freelance SEO, content and social media',
   description:
-    'SEO and digital marketing from Ahmedabad, India: technical SEO, on-page, off-page, content and social media, with the results shown and the code fixed by the same person.',
+    'Freelance SEO specialist in Ahmedabad, India. Technical SEO, content and social media, with real results shown, and the website fixes done by the same person.',
   city: 'Ahmedabad',
-  /** Not public yet. Set it here and the contact section picks it up. */
-  email: null as string | null,
+  email: 'raseshlimbad.work@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rasesh-limbad/',
   github: 'https://github.com/Raseshlimbad',
   /** Set to true once the companies have agreed to the figures being public. */
@@ -17,5 +16,8 @@ export const origin = new URL(process.env.SITE_URL ?? 'http://localhost:3000');
 
 /** Only the production build may be indexed. */
 export const indexable = process.env.SITE_INDEXABLE === 'true';
+
+/** Opens an email that already says what it is about. */
+export const emailAbout = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const absolute = (path: string) => new URL(path, origin).href;

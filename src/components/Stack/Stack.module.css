@@ -1,0 +1,375 @@
+.section {
+  overflow: clip;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.bench {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.names label {
+  position: relative;
+  min-height: 2.75rem;
+  color: #b594ad;
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 4rem);
+  font-stretch: 80%;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  transition:
+    color 200ms,
+    font-stretch 420ms var(--ease-out);
+}
+
+.names label:hover {
+  color: var(--white);
+}
+
+.names label:has(:checked) {
+  color: var(--gold);
+  font-stretch: 112%;
+}
+
+.names label:has(:focus-visible) {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+
+.names input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.project {
+  display: none;
+}
+
+.bench:has([value='presai']:checked) [data-project='presai'],
+.bench:has([value='inblog']:checked) [data-project='inblog'],
+.bench:has([value='aivora']:checked) [data-project='aivora'],
+.bench:has([value='eventlo']:checked) [data-project='eventlo'],
+.bench:has([value='kanso']:checked) [data-project='kanso'] {
+  display: block;
+}
+
+.summary {
+  max-width: 30rem;
+  min-height: 4.2em;
+  font-size: var(--text-l);
+  line-height: 1.4;
+}
+
+/*
+ * The slabs lie flat in 3D and are seen from the corner. One em here is one
+ * unit of the model, so the whole thing scales with the font size.
+ */
+.stage {
+  --lift: calc(var(--spread) * 0.866em);
+
+  position: relative;
+  height: calc(17em + 3 * 5.4em);
+  margin-top: var(--space-2);
+  font-size: clamp(0.58rem, 2.9vw, 1rem);
+}
+
+.model {
+  position: absolute;
+  top: 50%;
+  left: 13.2em;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(-45deg);
+}
+
+.slab {
+  --edge: color-mix(in srgb, var(--slab) 62%, black);
+
+  position: absolute;
+  top: -7em;
+  left: -11em;
+  display: grid;
+  align-content: end;
+  width: 22em;
+  height: 14em;
+  overflow: hidden;
+  border-radius: 1.1em;
+  background: var(--slab);
+  box-shadow:
+    -1px 1px 0 var(--edge),
+    -2px 2px 0 var(--edge),
+    -3px 3px 0 var(--edge),
+    -4px 4px 0 var(--edge),
+    -5px 5px 0 var(--edge),
+    -6px 6px 0 var(--edge),
+    -7px 7px 0 var(--edge),
+    -8px 8px 0 var(--edge);
+  color: var(--ink);
+  transform: translateZ(calc(((var(--count) - 1) / 2 - var(--n)) * var(--spread) * 1em));
+  transition: translate 520ms var(--spring);
+}
+
+.slab[data-layer='0'] {
+  --slab: var(--white);
+}
+
+.slab[data-layer='1'] {
+  --slab: var(--pink);
+}
+
+.slab[data-layer='2'] {
+  --slab: var(--gold);
+}
+
+.slab[data-layer='3'] {
+  --slab: var(--mint);
+}
+
+.slab :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.slab span {
+  padding: 0 0.6em 0.35em;
+  font-size: 2.1em;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.stage:has(.labels [data-layer='0']:hover) .slab[data-layer='0'],
+.stage:has(.labels [data-layer='1']:hover) .slab[data-layer='1'],
+.stage:has(.labels [data-layer='2']:hover) .slab[data-layer='2'],
+.stage:has(.labels [data-layer='3']:hover) .slab[data-layer='3'],
+.slab:hover {
+  translate: 3em 3em;
+}
+
+.slab:active {
+  translate: 1em 1em;
+}
+
+.labels li {
+  display: grid;
+  line-height: 1.3;
+}
+
+.labels b {
+  font-weight: 720;
+}
+
+.labels span {
+  color: var(--blush);
+  font-size: var(--text-s);
+}
+
+.note {
+  margin-top: 0.5rem;
+  color: var(--blush);
+}
+
+.road {
+  margin-top: var(--space-5);
+}
+
+.road ol {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+}
+
+.road li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  padding: 0 1rem 0 1.75rem;
+  border-left: 3px solid var(--pink);
+  line-height: 1.35;
+}
+
+.road li::before {
+  position: absolute;
+  top: 0.15rem;
+  left: -0.6rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--pink);
+  border-radius: 50%;
+  background: var(--ink);
+  content: '';
+}
+
+.road li:last-child::before {
+  background: var(--gold);
+}
+
+/* Phones: the labels sit under the model. */
+@media (max-width: 47.99rem) {
+  .labels {
+    position: absolute;
+    top: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+    width: 100%;
+    font-size: var(--text-m);
+  }
+
+  .stage {
+    margin-bottom: 8.5rem;
+  }
+
+  .model {
+    left: 50%;
+  }
+}
+
+/* Wider: each label is tied to the corner of its own slab. */
+@media (min-width: 48rem) {
+  .labels li {
+    position: absolute;
+    top: calc(50% - 1.42em + (var(--n) - (var(--count) - 1) / 2) * var(--lift));
+    left: 30em;
+    font-size: 1em;
+    transform: translateY(-0.7em);
+  }
+
+  .labels b {
+    font-size: 1.125rem;
+  }
+
+  .labels li::before {
+    position: absolute;
+    top: 0.75em;
+    right: calc(100% + 0.6em);
+    width: 2.6em;
+    height: 2px;
+    background: currentColor;
+    content: '';
+  }
+
+  .road ol {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .road li {
+    padding: 1.6rem 1.25rem 0 0;
+    border-top: 3px solid var(--pink);
+    border-left: 0;
+  }
+
+  .road li::before {
+    top: -0.6rem;
+    left: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .bench {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+
+  .names {
+    grid-row: 2;
+    flex-direction: column;
+  }
+
+  /* The text joins the left column, the model takes the right one. */
+  .bench:has([value='presai']:checked) [data-project='presai'],
+  .bench:has([value='inblog']:checked) [data-project='inblog'],
+  .bench:has([value='aivora']:checked) [data-project='aivora'],
+  .bench:has([value='eventlo']:checked) [data-project='eventlo'],
+  .bench:has([value='kanso']:checked) [data-project='kanso'] {
+    display: contents;
+  }
+
+  .summary {
+    grid-row: 3;
+  }
+
+  .note {
+    grid-row: 4;
+  }
+
+  .stage {
+    grid-row: 1 / 5;
+    grid-column: 2;
+    margin-top: 0;
+    font-size: clamp(0.95rem, 1.32vw, 1.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slab {
+    animation: drop 760ms var(--ease-out) backwards;
+    animation-delay: calc((var(--count) - var(--n)) * 80ms);
+  }
+
+  .labels li {
+    animation: fade 500ms 480ms backwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Closed when it comes into view, pulled apart by the time it is centred. */
+    .bench {
+      animation: apart linear both;
+      animation-timeline: view();
+      animation-range: entry 45% cover 48%;
+    }
+
+    .road li {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+
+@keyframes apart {
+  from {
+    --spread: 0.9;
+  }
+
+  to {
+    --spread: 6.2;
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 0 14em;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

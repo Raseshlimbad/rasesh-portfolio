@@ -12,23 +12,19 @@ export const postWindows = [
   { label: 'Last 30 days', posts: 26, mine: true },
 ] as const;
 
-const post = (slug: string) => `https://www.linkedin.com/posts/vgd-technologies_${slug}`;
-
+/** Opening lines of posts published in December 2026. */
 export const openings = [
   {
     text: 'A traveller sees a fare they like, taps confirm, then finds the supplier has changed the price.',
-    about: 'Travel booking',
-    href: post('make-the-booking-recoverable-activity-7539532426465894400-Jzg6'),
+    about: 'For travel companies',
   },
   {
     text: 'A real estate feed can look healthy right up until the same listing appears twice.',
-    about: 'Property data',
-    href: post('test-the-listing-migration-activity-7539170121563648001-XP_M'),
+    about: 'For property portals',
   },
   {
     text: 'Some of the best moments in a project never make it into the launch recap.',
-    about: 'Christmas thank you',
-    href: post('merrychristmas-teamwork-companyculture-activity-7542069206171877376-ZWB3'),
+    about: 'A Christmas thank you to the team',
   },
 ] as const;
 
@@ -48,11 +44,4 @@ export const videos = [
   { id: '03zXr76ZMs0', title: 'Do contractor documentation' },
   { id: 'NBckNv0kNeU', title: 'Track crop growth' },
   { id: 'y7wuRqYFgvw', title: 'Keep a customer meeting log' },
-] as const;
-
-export const channels = [
-  { name: 'YouTube', href: 'https://www.youtube.com/@thepinpointapp' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/getpinpointapp/' },
-  { name: 'X', href: 'https://x.com/the_pinpointapp' },
-  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596233393007' },
 ] as const;

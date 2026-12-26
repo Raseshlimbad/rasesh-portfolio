@@ -1,4 +1,6 @@
+import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { Pointer } from '@/components/Pointer';
 import { indexable, origin, site } from '@/config/site';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
@@ -12,23 +14,6 @@ const anek = localFont({
   variable: '--font-anek',
   display: 'swap',
   fallback: ['system-ui', 'sans-serif'],
-});
-
-/** Lettering modelled on painted shop signs, by Lipi Raval. */
-const mogra = localFont({
-  src: '../assets/fonts/mogra-latin.woff2',
-  weight: '400',
-  variable: '--font-mogra',
-  display: 'swap',
-  fallback: ['Georgia', 'serif'],
-});
-
-const saying = localFont({
-  src: '../assets/fonts/mogra-saying.woff2',
-  weight: '400',
-  variable: '--font-saying',
-  display: 'swap',
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -48,7 +33,7 @@ export const metadata: Metadata = {
         url: '/social/home.png',
         width: 1200,
         height: 630,
-        alt: 'A street cart overflowing with berries, beside the words: I get good websites heard',
+        alt: 'The words “I get good websites found”, beside a search page with your website in first place',
       },
     ],
   },
@@ -59,7 +44,7 @@ export const viewport: Viewport = { themeColor: '#ff5595' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${anek.variable} ${mogra.variable} ${saying.variable}`}>
+    <html lang="en" className={anek.variable}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
@@ -68,6 +53,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main" tabIndex={-1} data-unapproved={site.figuresApproved ? undefined : ''}>
           {children}
         </main>
+        <Footer />
+        <Pointer />
       </body>
     </html>
   );

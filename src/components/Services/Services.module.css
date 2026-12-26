@@ -1,146 +1,141 @@
 .section {
-  padding-block: var(--space-6);
   overflow: clip;
   background: var(--cobalt);
   color: var(--white);
 }
 
-.head {
+.cards {
   display: grid;
-  gap: var(--space-2) var(--space-5);
-  align-items: end;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin-block: var(--space-4) var(--space-3);
 }
 
-.head h2 {
-  max-width: 8em;
-  color: var(--gold);
-}
-
-.signs {
-  display: grid;
-  gap: 0 clamp(1.25rem, 3vw, 2.75rem);
-  margin-top: var(--space-4);
-}
-
-/* Each row hangs from its own rail. */
-.signs li {
-  position: relative;
-  padding-top: 3.25rem;
-  border-top: 7px solid var(--ink);
-  margin-bottom: var(--space-4);
-}
-
-.board {
+.card {
   --paper: var(--white);
 
-  position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  padding: 1.4rem 1.6rem 1.5rem;
-  border: 5px solid var(--ink);
+  padding: clamp(1.4rem, 2vw, 1.9rem);
+  border-radius: var(--corner);
   background: var(--sign);
   color: var(--ink);
-  transform-origin: 50% -3.25rem;
-  transition: transform 500ms var(--ease-out);
 }
 
-/* Hung by hand, so none is quite level. */
-.signs li:nth-child(3n + 1) .board {
-  transform: rotate(-0.9deg);
-}
-
-.signs li:nth-child(3n) .board {
-  transform: rotate(0.7deg);
-}
-
-/* The two ropes. */
-.board::before {
-  position: absolute;
-  right: 14%;
-  bottom: 100%;
-  left: 14%;
-  height: 3.45rem;
-  border-inline: 4px solid var(--ink);
-  content: '';
-}
-
-.signs [data-sign='crawl'] .board {
+.cards [data-sign='crawl'] {
   --sign: var(--mint);
-
-  border-radius: 0.6rem;
 }
 
-.signs [data-sign='title'] .board {
+.cards [data-sign='title'] {
   --sign: var(--gold);
-
-  border-radius: 2.6rem 2.6rem 0.4rem 0.4rem;
 }
 
-.signs [data-sign='links'] .board {
-  --sign: var(--white);
-  --paper: var(--gold);
-
-  border-radius: 0.4rem 0.4rem 2.6rem 2.6rem;
-}
-
-.signs [data-sign='pen'] .board {
+.cards [data-sign='pen'] {
   --sign: var(--blush);
-
-  border-radius: 0 2.6rem 0 2.6rem;
 }
 
-.signs [data-sign='horn'] .board {
+.cards [data-sign='links'] {
+  --sign: var(--white);
+}
+
+.cards [data-sign='links'] .card {
+  --paper: var(--gold);
+}
+
+.cards [data-sign='horn'] {
   --sign: var(--pink);
-
-  border-radius: 2.6rem;
 }
 
-.signs [data-sign='spanner'] .board {
-  --sign: var(--lime);
+.cards [data-sign='spanner'] {
+  --sign: var(--ink);
+}
 
-  border-radius: 2.6rem 0 2.6rem 0;
+.cards [data-sign='spanner'] .card {
+  --paper: var(--cobalt);
+
+  color: var(--white);
 }
 
 .drawing {
   width: min(100%, 13rem);
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.6rem;
   overflow: visible;
 }
 
 .line {
-  margin-block: 0.2rem 0.6rem;
-  font-family: var(--display);
-  font-size: 1.25rem;
-  line-height: 1.2;
+  margin-block: 0.15rem 0.7rem;
+  font-size: var(--text-l);
+  font-weight: 560;
+  line-height: 1.25;
 }
 
-.tools {
-  color: var(--blush);
+.ask {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-weight: 700;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 200ms;
+}
+
+.ask svg {
+  width: 1rem;
+  margin-top: -0.15rem;
+  transition: transform 500ms var(--spring);
+}
+
+.ask:hover {
+  text-decoration-color: currentColor;
+}
+
+.ask:hover svg {
+  transform: translateX(5px);
 }
 
 @media (min-width: 40rem) {
-  .signs {
+  .cards {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (min-width: 60rem) {
-  .head {
-    grid-template-columns: 1fr minmax(0, 28rem);
+@media (min-width: 64rem) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .signs {
-    grid-template-columns: repeat(3, 1fr);
+  .cards li:nth-child(3n + 1) {
+    --from: 104%;
+    --turn: -9deg;
+  }
+
+  .cards li:nth-child(3n + 2) {
+    --from: 0%;
+    --turn: 3deg;
+  }
+
+  .cards li:nth-child(3n) {
+    --from: -104%;
+    --turn: 10deg;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .signs li:hover .board.board {
-    transform: rotate(2.2deg);
-  }
-
   @supports (animation-timeline: view()) {
-    .signs li {
-      view-timeline: --sign;
+    .cards li {
+      view-timeline: --card;
+    }
+
+    /* Three columns only: from a pile in the middle to their own places. */
+    @media (min-width: 64rem) {
+      .cards li {
+        animation: deal linear both;
+        animation-timeline: view();
+        animation-range: entry -10% cover 34%;
+      }
     }
 
     .crawler,
@@ -152,7 +147,7 @@
     .sound,
     .spanner {
       animation: linear both;
-      animation-timeline: --sign;
+      animation-timeline: --card;
       animation-range: entry 55% cover 62%;
     }
 
@@ -263,5 +258,11 @@
 @keyframes turn {
   from {
     transform: rotate(38deg);
+  }
+}
+
+@keyframes deal {
+  from {
+    transform: translateX(var(--from)) rotate(var(--turn));
   }
 }

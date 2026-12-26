@@ -5,6 +5,8 @@ export interface Service {
   line: string;
   detail: string;
   sign: Sign;
+  /** What the opening says once this job is done. The last service is the one behind all the others. */
+  done?: string;
 }
 
 export const services: readonly Service[] = [
@@ -14,33 +16,38 @@ export const services: readonly Service[] = [
     detail:
       'Crawling, indexing, redirects, canonicals, sitemaps, structured data, JavaScript rendering and Core Web Vitals.',
     sign: 'crawl',
+    done: 'Google can open every page that matters.',
   },
   {
     name: 'On-page SEO',
     line: 'Does the page say what it sells?',
     detail: 'Keyword research, search intent, titles, headings, page structure and internal links.',
     sign: 'title',
+    done: 'Each page says clearly what it sells.',
+  },
+  {
+    name: 'Content',
+    line: 'Does it answer the question?',
+    detail: 'Content plans, service pages, use-case pages and blog posts, written around what people ask.',
+    sign: 'pen',
+    done: 'The words answer what people really ask.',
   },
   {
     name: 'Off-page SEO',
     line: 'Does anyone else vouch for you?',
     detail: 'Competitor and backlink research, directories, company profiles and Google Business Profile.',
     sign: 'links',
-  },
-  {
-    name: 'Content',
-    line: 'Is it worth stopping for?',
-    detail: 'Content plans, service pages, use-case pages and blog posts, written around what people ask.',
-    sign: 'pen',
+    done: 'Other websites vouch for you.',
   },
   {
     name: 'Social media',
-    line: 'Are you there every morning?',
+    line: 'Do you show up every week?',
     detail: 'Monthly calendars, posts, carousels and short videos for LinkedIn, YouTube, X and Facebook.',
     sign: 'horn',
+    done: 'People know your name before they search.',
   },
   {
-    name: 'The actual fixing',
+    name: 'Website fixes',
     line: 'Who changes the code?',
     detail: 'I do. I was a full-stack developer first, so the audit does not end as a PDF in your inbox.',
     sign: 'spanner',

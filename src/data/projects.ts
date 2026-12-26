@@ -1,26 +1,75 @@
+export interface Layer {
+  part: string;
+  tools: string;
+}
+
+export interface Project {
+  slug: 'presai' | 'inblog' | 'aivora' | 'eventlo' | 'kanso';
+  name: string;
+  summary: string;
+  /** From what people see down to where the data lives. */
+  layers: readonly Layer[];
+  /** Describes the screenshot. Projects without one get a sketch. */
+  alt?: string;
+}
+
 /** Built before or beside the marketing work. */
-export const projects = [
+export const projects: readonly Project[] = [
   {
+    slug: 'presai',
     name: 'PresAI',
     summary: 'Type a topic and it writes the outline, then the slides. You pick a theme, edit and present.',
-    stack: 'Next.js, PostgreSQL, Zustand, Clerk, Stripe, Cloudinary',
-    image: 'presai',
+    layers: [
+      { part: 'Screen', tools: 'Next.js, Zustand' },
+      { part: 'Sign-in and payments', tools: 'Clerk, Stripe' },
+      { part: 'Pictures', tools: 'Cloudinary' },
+      { part: 'Data', tools: 'PostgreSQL' },
+    ],
     alt: 'PresAI theme picker, with three sample slides beside a list of colour themes',
   },
   {
+    slug: 'inblog',
     name: 'InBlog',
     summary: 'A blog with sign-in, profiles, comments and likes, plus an admin dashboard to run it all.',
-    stack: 'MongoDB, Express, React, Node.js',
-    image: 'inblog',
+    layers: [
+      { part: 'Screen', tools: 'React' },
+      { part: 'Server', tools: 'Node.js, Express' },
+      { part: 'Data', tools: 'MongoDB' },
+    ],
     alt: 'InBlog search page, with filters on the left and article cards on the right',
   },
-] as const;
-
-export const otherProjects = [
-  { name: 'Aivora', summary: 'A chatbot that reads your data and answers with charts. React, Node.js, Redis, Gemini.' },
-  { name: 'EventLo', summary: 'Events and tasks for a team, synced live. Next.js, PostgreSQL, Socket.io, Stripe.' },
-  { name: 'Kanso', summary: 'An offline habit and journal app for Android. Flutter, built with AI assistance.' },
-] as const;
+  {
+    slug: 'aivora',
+    name: 'Aivora',
+    summary: 'A chatbot that reads your data and answers with charts.',
+    layers: [
+      { part: 'Screen', tools: 'React' },
+      { part: 'Server', tools: 'Node.js' },
+      { part: 'AI model', tools: 'Gemini' },
+      { part: 'Fast memory', tools: 'Redis' },
+    ],
+  },
+  {
+    slug: 'eventlo',
+    name: 'EventLo',
+    summary: 'Events and tasks for a team, synced live.',
+    layers: [
+      { part: 'Screen', tools: 'Next.js' },
+      { part: 'Live updates', tools: 'Socket.io' },
+      { part: 'Payments', tools: 'Stripe' },
+      { part: 'Data', tools: 'PostgreSQL' },
+    ],
+  },
+  {
+    slug: 'kanso',
+    name: 'Kanso',
+    summary: 'A habit and journal app for Android that works without internet. Built with AI assistance.',
+    layers: [
+      { part: 'Screen', tools: 'Flutter' },
+      { part: 'Data', tools: 'On the phone' },
+    ],
+  },
+];
 
 export const path = [
   {

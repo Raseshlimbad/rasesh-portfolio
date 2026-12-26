@@ -1,10 +1,11 @@
 import { site } from '@/config/site';
 import styles from './Header.module.css';
+import { VisitReport } from './VisitReport';
 
 const links = [
   { label: 'Results', href: '/#results' },
-  { label: 'Social', href: '/#social' },
   { label: 'Services', href: '/#services' },
+  { label: 'Social', href: '/#social' },
   { label: 'Code', href: '/#code' },
 ];
 
@@ -14,6 +15,7 @@ export function Header() {
       <a className={styles.name} href="/">
         {site.name}
       </a>
+      <VisitReport className={styles.visit} />
       <nav aria-label="Main" className={styles.nav}>
         {links.map(({ label, href }) => (
           <a key={href} className={styles.link} href={href}>

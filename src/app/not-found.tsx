@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'Page not found', robots: { index: fa
 export default function NotFound() {
   return (
     <section className="lost wrap">
-      <h1>This cart has moved.</h1>
+      <h1>This page ranks nowhere.</h1>
       <p className="lede">There is nothing at this address. No redirect either, which I would normally fix.</p>
       <p>
         <a className="button" href="/">

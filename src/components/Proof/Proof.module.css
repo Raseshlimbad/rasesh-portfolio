@@ -1,0 +1,248 @@
+.section {
+  background: var(--white);
+}
+
+.switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--space-4);
+  padding: 0.3rem;
+  border-radius: 2rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* The thumb slides under the two words. */
+.switch::before {
+  position: absolute;
+  inset: 0.3rem 50% 0.3rem 0.3rem;
+  border-radius: 2rem;
+  background: var(--gold);
+  content: '';
+  transition: transform 500ms var(--spring);
+}
+
+.switch:has(label:last-child :checked)::before {
+  transform: translateX(100%);
+}
+
+.switch label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.6rem 0.15rem;
+  font-weight: 700;
+  transition: color 200ms;
+}
+
+.switch label:has(:checked) {
+  color: var(--ink);
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch:has(:focus-visible) {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.tiles {
+  display: grid;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin-top: var(--space-3);
+}
+
+.tile {
+  --size: clamp(11rem, 44vw, 15rem);
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  min-height: 20rem;
+  padding: clamp(1.2rem, 2vw, 1.9rem);
+  overflow: hidden;
+  border-radius: var(--corner);
+  background: var(--tile);
+  cursor: pointer;
+}
+
+.tiles li:nth-child(1) .tile {
+  --tile: var(--ink);
+  --round: var(--cobalt);
+
+  color: var(--white);
+}
+
+.tiles li:nth-child(2) .tile {
+  --tile: var(--gold);
+  --round: var(--white);
+}
+
+.tiles li:nth-child(3) .tile {
+  --tile: var(--mint);
+  --round: var(--white);
+}
+
+.tiles li:nth-child(4) .tile {
+  --tile: var(--pink);
+  --round: var(--gold);
+}
+
+.tiles li:nth-child(5) .tile {
+  --tile: var(--cobalt);
+  --round: var(--ink);
+
+  color: var(--white);
+}
+
+/* The area of the circle is the value. The ring marks where it started. */
+.circle {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  width: var(--size);
+  height: var(--size);
+}
+
+.circle i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.circle i:first-child {
+  background: var(--round);
+  transform: scale(var(--share));
+  transition: transform 1000ms var(--spring);
+}
+
+.tiles[data-now] .circle i:first-child {
+  transform: none;
+}
+
+.circle i:last-child {
+  inset: calc(50% * (1 - var(--share)));
+  border: 2px dashed currentColor;
+}
+
+.name,
+.times,
+.value {
+  position: relative;
+}
+
+.name p {
+  margin-top: 0.15rem;
+  font-size: var(--text-s);
+}
+
+.times {
+  align-self: end;
+  margin-top: var(--space-3);
+  font-size: clamp(3.5rem, 2.4rem + 4vw, 6.25rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+}
+
+.value {
+  display: grid;
+  margin-top: 0.6rem;
+  font-size: var(--text-s);
+  line-height: 1.35;
+}
+
+.value strong {
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.foot p {
+  flex: 1 1 20rem;
+  max-width: 38rem;
+}
+
+@media (min-width: 48rem) {
+  .tiles {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .tiles li {
+    grid-column: span 6;
+  }
+
+  .tiles li:nth-child(1) {
+    grid-column: span 12;
+  }
+
+  .tiles li:nth-child(1) .tile {
+    --size: 21rem;
+
+    min-height: 24rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .tiles li:nth-child(1) {
+    grid-column: span 7;
+  }
+
+  .tiles li:nth-child(2) {
+    grid-column: span 5;
+  }
+
+  .tiles li:nth-child(n + 3) {
+    grid-column: span 4;
+  }
+
+  .tiles li:nth-child(1) .times {
+    font-size: clamp(6rem, 11vw, 10rem);
+  }
+
+  .tiles li:nth-child(2) .tile {
+    --size: 19rem;
+  }
+
+  .tiles li:nth-child(2) .times {
+    font-size: clamp(5rem, 8vw, 7.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tiles li {
+      animation: land linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+@keyframes land {
+  from {
+    transform: translateY(5rem) scale(0.9) rotate(var(--turn, -2deg));
+  }
+}
+
+.tiles li:nth-child(even) {
+  --turn: 2deg;
+}

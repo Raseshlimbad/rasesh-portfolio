@@ -1,0 +1,11 @@
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Each letter keeps its own box, so stretching one never moves the layout. */
+.line i {
+  display: inline-block;
+  font-style: normal;
+  white-space: pre;
+}

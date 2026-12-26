@@ -24,8 +24,8 @@ export function structuredData() {
           '@id': absolute('/#person'),
           name: site.name,
           url: absolute('/'),
-          jobTitle: 'SEO and Digital Marketing Executive',
-          worksFor: { '@type': 'Organization', name: 'VGD Technologies', url: 'https://www.vgdtechnologies.com/' },
+          jobTitle: 'Freelance SEO and digital marketing specialist',
+          email: `mailto:${site.email}`,
           address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'IN' },
           alumniOf: { '@type': 'CollegeOrUniversity', name: 'Government Engineering College, Gandhinagar' },
           knowsAbout: [

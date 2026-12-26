@@ -1,28 +1,30 @@
 @layer reset, base, utilities;
 
+/* How far the project layers are pulled apart. Registered so that scrolling can animate it. */
+@property --spread {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 6.2;
+}
+
 :root {
   color-scheme: light;
 
-  /* Painted-cart colours. Each section takes one as its ground. */
+  /* Each section takes one colour as its ground. */
   --ink: #2b0a24;
   --pink: #ff5595;
   --gold: #ffc02e;
   --mint: #bfebdd;
   --cobalt: #2340c4;
-  --green: #0d4a38;
-  --lime: #c9de3f;
-  --russet: #a63d1c;
   --white: #ffffff;
   --blush: #ffdbe9;
-
-  --display: var(--font-mogra), Georgia, serif;
 
   --text-s: 0.9375rem;
   --text-m: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
   --text-l: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
-  --text-2xl: clamp(2.5rem, 1.6rem + 3.9vw, 5.25rem);
-  --text-3xl: clamp(3.5rem, 1.5rem + 8.4vw, 9rem);
+  --text-xl: clamp(1.4rem, 1.25rem + 0.7vw, 1.875rem);
+  --text-2xl: clamp(2.5rem, 1.5rem + 4.1vw, 5.5rem);
+  --text-3xl: clamp(3.6rem, 1.4rem + 9.2vw, 9.5rem);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -34,8 +36,15 @@
   --page: 84rem;
   --gutter: clamp(1.125rem, 4vw, 3.5rem);
   --measure: 36rem;
+  --curve: clamp(1.75rem, 4vw, 3.5rem);
+  --corner: clamp(1.25rem, 2.2vw, 2rem);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159,
+    1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
+    0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
 }
 
 @layer reset {
@@ -91,27 +100,27 @@
 
   h1,
   h2 {
-    font-family: var(--display);
-    font-weight: 400;
+    font-weight: 780;
     text-wrap: balance;
   }
 
   h1 {
     font-size: var(--text-3xl);
-    line-height: 0.92;
-    letter-spacing: -0.01em;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
   }
 
   h2 {
     font-size: var(--text-2xl);
-    line-height: 1;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
   }
 
   h3 {
     font-size: var(--text-xl);
-    font-stretch: 90%;
-    font-weight: 740;
-    line-height: 1.12;
+    font-weight: 720;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -184,34 +193,131 @@
     outline: none;
   }
 
-  /* A painted wooden button: it sits on its own shadow and presses down. */
+  /* Every section is a sheet that slides over the one before it. */
+  .sheet {
+    position: relative;
+    margin-top: calc(-1 * var(--curve));
+    padding-block: var(--space-6) calc(var(--space-6) + var(--curve));
+    border-radius: var(--curve) var(--curve) 0 0;
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-2) var(--space-5);
+    align-items: end;
+  }
+
+  .head h2 {
+    max-width: 10.5em;
+    transform-origin: 0 100%;
+  }
+
+  .head .lede {
+    max-width: 30rem;
+  }
+
+  .story {
+    display: grid;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .story h3 {
+    margin-bottom: 0.4rem;
+  }
+
   .button {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    min-height: 3.1rem;
-    padding: 0.6rem 1.35rem 0.5rem;
+    gap: 0.7rem;
+    min-height: 3.25rem;
+    padding: 0.55rem 1.5rem 0.45rem;
     border: 0;
-    border-radius: 0.6rem;
+    border-radius: 2rem;
     background: var(--ink);
     color: var(--white);
     font-weight: 680;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 5px 0 var(--button-edge, #7d1c4b);
-    transition:
-      transform 120ms var(--ease-out),
-      box-shadow 120ms var(--ease-out);
+    transition: transform 500ms var(--spring);
+  }
+
+  .button svg {
+    width: 1.1rem;
+    margin-top: -0.15rem;
+    transition: transform 500ms var(--spring);
   }
 
   .button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 0 var(--button-edge, #7d1c4b);
+    transform: scale(1.05);
+  }
+
+  .button:hover svg {
+    transform: translate(3px, 0) scale(1.15);
   }
 
   .button:active {
-    transform: translateY(5px);
-    box-shadow: 0 0 0 var(--button-edge, #7d1c4b);
+    transform: scale(0.94);
+    transition-duration: 90ms;
+  }
+
+  .button.plain {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px currentColor;
+    color: inherit;
+  }
+
+  /* Cards that lean towards the pointer. */
+  [data-lean] {
+    transition: transform 260ms var(--ease-out);
+  }
+
+  /* What a click leaves behind for a moment. */
+  .effect {
+    position: fixed;
+    z-index: 30;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .effect i {
+    position: absolute;
+    width: 5rem;
+    height: 5rem;
+    margin: -2.5rem;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    outline: 2px solid var(--white);
+    animation: ring 620ms var(--ease-out) forwards;
+  }
+
+  .effect i + i {
+    animation-delay: 90ms;
+    scale: 0.55;
+  }
+
+  .effect b {
+    position: absolute;
+    bottom: 0.9rem;
+    left: 0.9rem;
+    padding: 0.3rem 0.7rem 0.2rem;
+    border-radius: 1rem 1rem 1rem 0.2rem;
+    background: var(--ink);
+    box-shadow: 0 0 0 2px var(--white);
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    animation: earn 900ms var(--ease-out) forwards;
+  }
+
+  .effect s {
+    position: absolute;
+    width: 1.1rem;
+    height: 0.6rem;
+    border-radius: 0.2rem;
   }
 
   /* Radio buttons drawn as a row of painted tabs. */
@@ -285,11 +391,87 @@
     background: var(--gold);
     color: var(--ink);
   }
+
+  @media (min-width: 60rem) {
+    .head {
+      grid-template-columns: 1fr minmax(0, 28rem);
+    }
+
+    .story {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes earn {
+  from {
+    transform: translateY(0.8rem) scale(0.4);
+  }
+
+  30% {
+    transform: translateY(-0.4rem) scale(1.08);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-2.6rem);
+  }
+}
+
+/* Headings widen into place as they arrive. */
+@keyframes widen {
+  from {
+    transform: translateY(2.5rem) scaleX(0.72);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(2.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .head h2 {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    .head .lede,
+    .story > div {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .story > div:nth-child(2) {
+      animation-range: entry 15% cover 25%;
+    }
+
+    .story > div:nth-child(3) {
+      animation-range: entry 30% cover 28%;
+    }
   }
 }
 
