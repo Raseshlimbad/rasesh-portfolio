@@ -1,5 +1,7 @@
 .section {
-  background: var(--pink);
+  --title: light-dark(var(--ink), #ff7aad);
+
+  background: light-dark(var(--pink), #3d0828);
 }
 
 .section h2 {
@@ -16,19 +18,204 @@
 .steps li {
   padding: clamp(1.3rem, 2vw, 1.8rem);
   border-radius: var(--corner);
-  background: var(--white);
+  background: var(--card);
 }
 
 .steps p {
   margin-top: 0.35rem;
 }
 
+.desk {
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.paper {
+  padding: clamp(1.3rem, 3vw, 2.75rem);
+  border-radius: var(--corner);
+  background: var(--card);
+}
+
+.form {
+  display: grid;
+  gap: 1.35rem 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.field label,
+.topics legend {
+  padding: 0;
+  font-weight: 680;
+}
+
+.field label span,
+.topics legend span {
+  font-size: var(--text-s);
+  font-weight: 450;
+}
+
+.field :is(input, textarea) {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.75rem 1rem 0.6rem;
+  border: 2px solid light-dark(#8a6780, #b78fa9);
+  border-radius: 0.9rem;
+  background: light-dark(#fff7fb, #24101f);
+  color: inherit;
+  font: inherit;
+  cursor: text;
+  transition:
+    border-color 160ms,
+    box-shadow 160ms;
+}
+
+.field textarea {
+  display: block;
+  field-sizing: content;
+  min-height: 8rem;
+  max-height: 24rem;
+  resize: vertical;
+}
+
+.field :is(input, textarea):hover {
+  border-color: var(--text);
+}
+
+.field :is(input, textarea):focus-visible {
+  border-color: var(--accent);
+  border-radius: 0.9rem;
+  box-shadow: 0 0 0 3px var(--accent);
+  outline: none;
+}
+
+.field :is(input, textarea):user-invalid {
+  border-color: light-dark(#b3123f, #ff8fae);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topics legend {
+  margin-bottom: 0.5rem;
+}
+
+.topics label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem 0.3rem;
+  border: 2px solid light-dark(#8a6780, #b78fa9);
+  border-radius: 2rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms,
+    transform 420ms var(--spring);
+}
+
+.topics label:hover {
+  border-color: var(--text);
+}
+
+.topics label:active {
+  transform: scale(0.93);
+}
+
+.topics label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.topics label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.topics input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.trap {
+  position: absolute;
+  left: -200vw;
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.send p {
+  flex: 1 1 14rem;
+}
+
+.send [aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.problem {
+  font-weight: 620;
+}
+
+.problem:empty {
+  display: none;
+}
+
+.thanks {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  align-content: center;
+  min-height: 22rem;
+  outline: none;
+}
+
+.thanks h3 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.thanks p {
+  max-width: 30rem;
+}
+
+.note {
+  display: none;
+  margin-bottom: 1.25rem;
+  scroll-margin-top: 7rem;
+  font-size: var(--text-l);
+  font-weight: 680;
+}
+
+.note:target {
+  display: block;
+}
+
 .email {
-  margin-top: var(--space-5);
-  font-size: clamp(1.25rem, 4.9vw, 4.4rem);
-  font-weight: 780;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  margin-top: 0.6rem;
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .email a {
@@ -47,6 +234,16 @@
   margin-top: var(--space-3);
 }
 
+@media (min-width: 40rem) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 60rem) and (max-width: 85rem) {
   .section :global(.head) {
     grid-template-columns: 1fr;
@@ -56,6 +253,16 @@
 @media (min-width: 60rem) {
   .steps {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .desk {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  }
+
+  .direct {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
   }
 }
 

@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   overflow: clip;
-  background: var(--pink);
+  background: light-dark(var(--pink), #3d0828);
 }
 
 .grid {
@@ -10,9 +10,18 @@
   padding-block: 6.25rem calc(var(--space-5) + var(--curve));
 }
 
+/*
+ * The words are sized from their own column, so they can never reach the panel.
+ * The numbers are the longest line in ems, with its letters at their widest:
+ * a mouse widens them a little more than a tap does.
+ */
+.headline {
+  container-type: inline-size;
+}
+
 .title {
-  font-size: min(20.5vw, 9.5rem);
-  cursor: default;
+  color: light-dark(var(--ink), #ff7aad);
+  font-size: min(100cqi / 4.8, 9.5rem);
 }
 
 .words {
@@ -32,7 +41,7 @@
   align-self: center;
   padding: clamp(0.9rem, 1.6vw, 1.4rem);
   border-radius: var(--corner);
-  background: var(--ink);
+  background: light-dark(var(--ink), #1a0414);
   color: var(--white);
 }
 
@@ -130,7 +139,6 @@
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
 }
 
 .hop {
@@ -196,16 +204,19 @@
 
 @media (min-width: 60rem) {
   .grid {
-    grid-template-columns: minmax(0, 1.32fr) minmax(24rem, 1fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(24rem, 1fr);
     grid-template-rows: 1fr auto;
     gap: var(--space-3) var(--space-4);
     min-height: min(100svh, 60rem);
     padding-block: 6.5rem calc(var(--space-4) + var(--curve));
   }
 
-  .title {
+  .headline {
     align-self: end;
-    font-size: min(11.6vw, 21svh, 12.5rem);
+  }
+
+  .title {
+    font-size: min(100cqi / 4.96, 21svh, 12.5rem);
   }
 
   .words .actions {

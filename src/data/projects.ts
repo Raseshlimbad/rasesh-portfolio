@@ -73,11 +73,11 @@ export const projects: readonly Project[] = [
 
 export const path = [
   {
-    when: '2021 to 2025',
+    when: '4 years',
     what: 'B.E. in Information Technology',
     where: 'Government Engineering College, Gandhinagar',
   },
-  { when: '2024', what: 'Web development intern', where: 'TatvaSoft' },
-  { when: '2025', what: 'Full-stack development', where: 'Codage Habitation' },
-  { when: 'July 2026 to now', what: 'SEO and digital marketing', where: 'VGD Technologies' },
+  { when: 'Then', what: 'Web development intern', where: 'TatvaSoft' },
+  { when: '6 months', what: 'Full-stack development', where: 'Codage Habitation' },
+  { when: 'Now, 6 months in', what: 'SEO and digital marketing', where: 'VGD Technologies' },
 ] as const;

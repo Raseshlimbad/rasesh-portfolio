@@ -4,12 +4,12 @@
  * `mine` marks the windows since Rasesh took the page over in October.
  */
 export const postWindows = [
-  { label: '5 months ago', posts: 5 },
-  { label: '4 months ago', posts: 8 },
-  { label: '3 months ago', posts: 7 },
-  { label: '2 months ago', posts: 6, mine: true },
-  { label: 'Last month', posts: 12, mine: true },
-  { label: 'Last 30 days', posts: 26, mine: true },
+  { label: '3 months before me', posts: 5 },
+  { label: '2 months before', posts: 8 },
+  { label: '1 month before', posts: 7 },
+  { label: 'My 1st month', posts: 6, mine: true },
+  { label: 'My 2nd month', posts: 12, mine: true },
+  { label: 'My 3rd month', posts: 26, mine: true },
 ] as const;
 
 /** Opening lines of posts published in December 2026. */
@@ -24,7 +24,7 @@ export const openings = [
   },
   {
     text: 'Some of the best moments in a project never make it into the launch recap.',
-    about: 'A Christmas thank you to the team',
+    about: 'A thank you to the team',
   },
 ] as const;
 

@@ -1,18 +1,20 @@
 {
   "name": "rasesh-portfolio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/check-export.mjs",
-    "preview": "node scripts/preview.mjs",
+    "preview": "node --env-file-if-exists=.env.local scripts/preview.mjs",
+    "test": "node --test server/*.test.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.5.3",
+    "nodemailer": "10.6.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

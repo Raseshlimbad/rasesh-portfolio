@@ -1,6 +1,8 @@
 .section {
+  --title: light-dark(var(--white), var(--pink));
+
   overflow: clip;
-  background: var(--ink);
+  background: light-dark(var(--ink), #12040f);
   color: var(--white);
 }
 
@@ -50,7 +52,6 @@
   inset: 0;
   margin: 0;
   opacity: 0;
-  cursor: pointer;
 }
 
 .project {

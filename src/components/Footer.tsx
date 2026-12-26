@@ -24,7 +24,7 @@ export function Footer() {
           <Stretch lines={[site.name]} />
         </div>
         <div className={styles.end}>
-          <p>{site.name}: freelance SEO, content and social media</p>
+          <p>{site.name}: freelance SEO, content, social media and email</p>
           <p>No cookies, no trackers</p>
           <p>
             <a href="#top">Back to the top</a>

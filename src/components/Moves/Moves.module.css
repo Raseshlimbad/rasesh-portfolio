@@ -1,5 +1,8 @@
 .section {
-  background: var(--mint);
+  --ground: light-dark(var(--mint), #06332c);
+  --title: light-dark(var(--ink), var(--mint));
+
+  background: var(--ground);
 }
 
 .explorer {
@@ -17,7 +20,7 @@
   gap: var(--space-2);
   padding: clamp(1.2rem, 2.6vw, 2.25rem);
   border-radius: var(--corner);
-  background: var(--white);
+  background: light-dark(var(--white), #0d4a40);
 }
 
 .addresses {
@@ -49,7 +52,7 @@
 }
 
 .old s {
-  color: #c01f63;
+  color: light-dark(#c01f63, #ff9dc2);
   text-decoration-thickness: 0.09em;
 }
 
@@ -57,7 +60,7 @@
   padding: 0.05em 0.12em 0;
   border-radius: 0.2em;
   background: var(--gold);
-  color: inherit;
+  color: var(--ink);
   box-decoration-break: clone;
 }
 
@@ -67,7 +70,7 @@
   gap: 0.6rem;
   font-size: var(--text-s);
   font-weight: 640;
-  color: var(--cobalt);
+  color: light-dark(var(--cobalt), var(--mint));
 }
 
 .sign svg {
@@ -96,9 +99,8 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--white);
-  cursor: pointer;
+  background: var(--solid);
+  color: var(--on-solid);
   transition: transform 500ms var(--spring);
 }
 
@@ -124,7 +126,7 @@
 }
 
 .group {
-  --fill: var(--cobalt);
+  --fill: light-dark(var(--cobalt), #7f97ff);
 }
 
 .group[data-group='1'] {
@@ -136,7 +138,7 @@
 }
 
 .group[data-group='3'] {
-  --fill: var(--ink);
+  --fill: light-dark(var(--ink), var(--mint));
 }
 
 .group[data-group='4'] {
@@ -164,7 +166,6 @@
   height: 2rem;
   border-radius: 0.55rem;
   background: var(--fill);
-  cursor: pointer;
   transition:
     scale 420ms var(--spring),
     border-radius 240ms;
@@ -181,8 +182,8 @@
   z-index: 1;
   border-radius: 50%;
   box-shadow:
-    0 0 0 3px var(--mint),
-    0 0 0 6px var(--ink);
+    0 0 0 3px var(--ground),
+    0 0 0 6px var(--text);
   scale: 1.2;
 }
 

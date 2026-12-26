@@ -2,8 +2,7 @@
   position: fixed;
   z-index: 10;
   top: 0.75rem;
-  right: var(--gutter);
-  left: var(--gutter);
+  inset-inline: max(var(--gutter), (100% - var(--page)) / 2);
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
@@ -12,6 +11,7 @@
 
 .name,
 .nav,
+.theme,
 .visit {
   display: flex;
   align-items: center;
@@ -81,15 +81,65 @@
   background: var(--pink);
 }
 
-@media (max-width: 60rem) {
+/* The sun when it is light, the moon when it is dark. */
+.theme {
+  justify-content: center;
+  width: 2.9rem;
+  padding: 0;
+  border: 0;
+}
+
+.theme svg {
+  width: 1.4rem;
+  overflow: visible;
+}
+
+.theme :global(.sun),
+.theme :global(.moon) {
+  fill: var(--gold);
+  transform-origin: 50% 50%;
+  transition: transform 520ms var(--spring);
+}
+
+.theme :global(.sun) {
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.theme :global(.moon),
+:global([data-theme='dark']) .theme :global(.sun) {
+  transform: scale(0) rotate(-60deg);
+}
+
+:global([data-theme='dark']) .theme :global(.moon) {
+  transform: none;
+}
+
+.theme:hover svg {
+  scale: 1.15;
+}
+
+/* Without scripts the page follows the system, and there is nothing to switch. */
+@media (scripting: none) {
+  .theme {
+    display: none;
+  }
+}
+
+@media (max-width: 66rem) {
   .link {
     display: none;
   }
 }
 
-@media (max-width: 34rem) {
+@media (max-width: 40rem) {
   .visit {
     display: none;
+  }
+
+  .name {
+    margin-right: auto;
   }
 }
 

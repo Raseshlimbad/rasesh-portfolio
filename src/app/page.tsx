@@ -3,10 +3,11 @@ import { Hero } from '@/components/Hero';
 import { Moves } from '@/components/Moves';
 import { Pages } from '@/components/Pages';
 import { Proof } from '@/components/Proof';
+import { Questions } from '@/components/Questions';
 import { Services } from '@/components/Services';
 import { Social } from '@/components/Social';
 import { Stack } from '@/components/Stack';
-import { Tune } from '@/components/Tune';
+import { Traffic } from '@/components/Traffic';
 import { structuredData } from '@/config/structured-data';
 
 export default function Home() {
@@ -20,11 +21,12 @@ export default function Home() {
       <Hero />
       <Proof />
       <Services />
-      <Tune />
+      <Traffic />
       <Moves />
       <Pages />
       <Social />
       <Stack />
+      <Questions />
       <Contact />
     </>
   );

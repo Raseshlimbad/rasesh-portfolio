@@ -1,6 +1,8 @@
 .section {
+  --title: light-dark(var(--white), #b3c0ff);
+
   overflow: clip;
-  background: var(--cobalt);
+  background: light-dark(var(--cobalt), #151f6b);
   color: var(--white);
 }
 
@@ -44,6 +46,14 @@
 
 .cards [data-sign='horn'] {
   --sign: var(--pink);
+}
+
+.cards [data-sign='mail'] {
+  --sign: var(--mint);
+}
+
+.cards [data-sign='answer'] {
+  --sign: var(--gold);
 }
 
 .cards [data-sign='spanner'] {
@@ -102,23 +112,28 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 72rem) {
   .cards {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  .cards li:nth-child(3n + 1) {
-    --from: 104%;
+  .cards li:nth-child(4n + 1) {
+    --from: 155%;
     --turn: -9deg;
   }
 
-  .cards li:nth-child(3n + 2) {
-    --from: 0%;
-    --turn: 3deg;
+  .cards li:nth-child(4n + 2) {
+    --from: 52%;
+    --turn: 4deg;
   }
 
-  .cards li:nth-child(3n) {
-    --from: -104%;
+  .cards li:nth-child(4n + 3) {
+    --from: -52%;
+    --turn: -5deg;
+  }
+
+  .cards li:nth-child(4n) {
+    --from: -155%;
     --turn: 10deg;
   }
 }
@@ -129,8 +144,8 @@
       view-timeline: --card;
     }
 
-    /* Three columns only: from a pile in the middle to their own places. */
-    @media (min-width: 64rem) {
+    /* Four columns only: from a pile in the middle to their own places. */
+    @media (min-width: 72rem) {
       .cards li {
         animation: deal linear both;
         animation-timeline: view();
@@ -145,6 +160,9 @@
     .written,
     .pen,
     .sound,
+    .letter,
+    .flap,
+    .quoted,
     .spanner {
       animation: linear both;
       animation-timeline: --card;
@@ -187,6 +205,20 @@
 
     .sound:nth-of-type(4) {
       animation-range: entry 100% cover 70%;
+    }
+
+    .letter {
+      animation-name: letter;
+    }
+
+    .flap {
+      transform-origin: 0 20px;
+      animation-name: flap;
+    }
+
+    .quoted {
+      animation-name: type;
+      transform-origin: 30px 0;
     }
 
     .spanner {
@@ -252,6 +284,22 @@
   from {
     opacity: 0.12;
     transform: translateX(-14px);
+  }
+}
+
+@keyframes letter {
+  from {
+    transform: translateY(26px);
+  }
+
+  40% {
+    transform: translateY(26px);
+  }
+}
+
+@keyframes flap {
+  to {
+    transform: scaleY(-0.42);
   }
 }
 

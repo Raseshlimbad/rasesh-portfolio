@@ -1,5 +1,7 @@
 .section {
-  background: var(--white);
+  --title: light-dark(var(--ink), var(--gold));
+
+  background: light-dark(var(--white), #1c0918);
 }
 
 .switch {
@@ -9,7 +11,7 @@
   margin-top: var(--space-4);
   padding: 0.3rem;
   border-radius: 2rem;
-  background: var(--ink);
+  background: light-dark(var(--ink), #4a2742);
   color: var(--white);
 }
 
@@ -46,11 +48,10 @@
   inset: 0;
   margin: 0;
   opacity: 0;
-  cursor: pointer;
 }
 
 .switch:has(:focus-visible) {
-  outline: 3px solid var(--cobalt);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -60,24 +61,27 @@
   margin-top: var(--space-3);
 }
 
-.tile {
-  --size: clamp(11rem, 44vw, 15rem);
+/* The number and its circle share a row, each with its own part of the card. */
+.tiles li {
+  container-type: inline-size;
+}
 
-  position: relative;
+.tile {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr auto;
+  align-items: center;
   height: 100%;
-  min-height: 20rem;
+  min-height: 19rem;
   padding: clamp(1.2rem, 2vw, 1.9rem);
-  overflow: hidden;
   border-radius: var(--corner);
   background: var(--tile);
-  cursor: pointer;
+  color: var(--ink);
 }
 
 .tiles li:nth-child(1) .tile {
-  --tile: var(--ink);
-  --round: var(--cobalt);
+  --tile: light-dark(var(--ink), #5a2350);
+  --round: light-dark(var(--cobalt), var(--pink));
 
   color: var(--white);
 }
@@ -99,16 +103,16 @@
 
 .tiles li:nth-child(5) .tile {
   --tile: var(--cobalt);
-  --round: var(--ink);
+  --round: light-dark(var(--ink), #101c63);
 
   color: var(--white);
 }
 
 /* The area of the circle is the value. The ring marks where it started. */
 .circle {
-  position: absolute;
-  right: 1.4rem;
-  bottom: 1.4rem;
+  --size: min(36cqi, 19rem);
+
+  position: relative;
   width: var(--size);
   height: var(--size);
 }
@@ -135,9 +139,8 @@
 }
 
 .name,
-.times,
 .value {
-  position: relative;
+  grid-column: 1 / -1;
 }
 
 .name p {
@@ -146,9 +149,7 @@
 }
 
 .times {
-  align-self: end;
-  margin-top: var(--space-3);
-  font-size: clamp(3.5rem, 2.4rem + 4vw, 6.25rem);
+  font-size: min(19.5cqi, 10.5rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.86;
@@ -195,8 +196,6 @@
   }
 
   .tiles li:nth-child(1) .tile {
-    --size: 21rem;
-
     min-height: 24rem;
   }
 }
@@ -212,18 +211,6 @@
 
   .tiles li:nth-child(n + 3) {
     grid-column: span 4;
-  }
-
-  .tiles li:nth-child(1) .times {
-    font-size: clamp(6rem, 11vw, 10rem);
-  }
-
-  .tiles li:nth-child(2) .tile {
-    --size: 19rem;
-  }
-
-  .tiles li:nth-child(2) .times {
-    font-size: clamp(5rem, 8vw, 7.5rem);
   }
 }
 

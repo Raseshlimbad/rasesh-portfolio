@@ -1,15 +1,16 @@
 'use client';
 
-import { firstIndexDay, pagesIndexed, pagesLeftOut } from '@/data/search';
-import { calm } from '@/lib/motion';
-import { memo, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { pagesIndexed, pagesLeftOut } from '@/data/search';
+import { calm, jump } from '@/lib/motion';
+import { memo, useEffect, useRef, useState } from 'react';
 import styles from './Pages.module.css';
 
 const LAST = pagesIndexed.length - 1;
 const MOST = Math.max(...pagesIndexed.map((indexed, day) => indexed + pagesLeftOut[day]));
-const start = Date.parse(firstIndexDay);
-const dates = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const STEP = 75;
+const STEP = 150;
+
+const after = (day: number) =>
+  day === 0 ? 'on the day I started' : `after ${day} ${day === 1 ? 'day' : 'days'}`;
 
 /** A fixed shuffle, so cards turn all over the sheet. It does not say which page is which. */
 const turnOf = Array.from({ length: MOST }, (_, page) => (page * 41 + 17) % MOST);
@@ -27,32 +28,12 @@ const Page = memo(function Page({ indexed, built }: { indexed: boolean; built: b
   );
 });
 
-/** A jump that travels outwards from the card that was pressed. */
-function ripple({ currentTarget, clientX, clientY }: MouseEvent<HTMLDivElement>) {
-  if (calm()) return;
-  const places = [...currentTarget.children].map((page) => page.getBoundingClientRect());
-  [...currentTarget.children].forEach((page, index) => {
-    const { left, top, width, height } = places[index];
-    const away = Math.hypot(left + width / 2 - clientX, top + height / 2 - clientY);
-    const jump = Math.max(0, 1 - away / 700);
-    page.animate(
-      [
-        {},
-        { transform: `translateY(${-26 * jump}px) scale(${1 + 0.35 * jump})`, offset: 0.35, easing: 'ease-in-out' },
-        {},
-      ],
-      { duration: 520, delay: away * 0.9, easing: 'ease-out' },
-    );
-  });
-}
-
 export function Sheet() {
   const [day, setDay] = useState(LAST);
   const sheet = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   const indexed = pagesIndexed[day];
   const total = indexed + pagesLeftOut[day];
-  const date = dates.format(start + day * 86_400_000);
 
   // Plays through once, the first time the sheet is on screen.
   useEffect(() => {
@@ -83,15 +64,22 @@ export function Sheet() {
       <p className={styles.count}>
         <strong>{indexed}</strong>
         <span>
-          of {total} pages in Google on {date}
+          of {total} pages in Google {after(day)}
         </span>
       </p>
-      <div className={styles.sheet} ref={sheet} aria-hidden="true" onClick={ripple}>
+      <div
+        className={styles.sheet}
+        ref={sheet}
+        data-press=""
+        data-cue="Press a page"
+        aria-hidden="true"
+        onClick={({ currentTarget, clientX, clientY }) => jump(currentTarget.children, clientX, clientY)}
+      >
         {turnOf.map((turn, page) => (
           <Page key={page} indexed={turn < indexed} built={turn < total} />
         ))}
       </div>
-      <div className={styles.slider}>
+      <div className={styles.slider} data-cue="Drag">
         <svg viewBox={`0 0 ${LAST} ${MOST}`} preserveAspectRatio="none" aria-hidden="true">
           <path d={chart.area} className={styles.area} />
           <path d={chart.line} className={styles.line} vectorEffect="non-scaling-stroke" />
@@ -104,8 +92,8 @@ export function Sheet() {
           min={0}
           max={LAST}
           value={day}
-          aria-label="Date"
-          aria-valuetext={`${date}: ${indexed} of ${total} pages in Google's index`}
+          aria-label="Days since I started"
+          aria-valuetext={`${indexed} of ${total} pages in Google ${after(day)}`}
           onChange={(event) => {
             clearInterval(timer.current);
             setDay(Number(event.target.value));
@@ -113,8 +101,8 @@ export function Sheet() {
         />
       </div>
       <div className={styles.ends} aria-hidden="true">
-        <span>4 October</span>
-        <span>21 December</span>
+        <span>The day I started</span>
+        <span>Day {LAST}</span>
       </div>
     </div>
   );

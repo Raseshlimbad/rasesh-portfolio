@@ -1,8 +1,10 @@
-/** Serves the finished build the way a static host would, compressed and with a real 404. */
+/** Serves the finished build the way a static host would, and answers the contact form. */
 import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
+import { Readable } from 'node:stream';
 import { gzipSync } from 'node:zlib';
+import { contactHandler, mailerFrom } from '../server/contact.mjs';
 
 const ROOT = resolve('out');
 const PORT = Number(process.env.PORT ?? 3000);
@@ -20,6 +22,17 @@ const TYPES = {
 };
 const ALREADY_COMPRESSED = new Set(['.png', '.webp', '.woff2']);
 
+const contact = contactHandler(process.env);
+
+/** Between Node's own request and the web standard one that the handler takes. */
+async function answerForm(request, response, url) {
+  const { method, headers, socket } = request;
+  const body = method === 'POST' ? Readable.toWeb(request) : undefined;
+  const answer = await contact(new Request(url, { method, headers, body, duplex: 'half' }), socket.remoteAddress);
+  response.writeHead(answer.status, Object.fromEntries(answer.headers));
+  response.end(await answer.text());
+}
+
 async function findFile(pathname) {
   const path = join(ROOT, normalize(decodeURIComponent(pathname)));
   if (path !== ROOT && !path.startsWith(`${ROOT}/`)) return null;
@@ -31,7 +44,9 @@ async function findFile(pathname) {
 
 createServer(async (request, response) => {
   try {
-    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    const url = new URL(request.url ?? '/', `http://${request.headers.host ?? 'localhost'}`);
+    const { pathname } = url;
+    if (pathname === '/api/contact') return await answerForm(request, response, url);
     const found = await findFile(pathname);
     const file = found ?? join(ROOT, '404.html');
     const type = extname(file);
@@ -47,4 +62,7 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(400).end();
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}`));
+}).listen(PORT, '127.0.0.1', () => {
+  console.log(`http://localhost:${PORT}`);
+  if (!mailerFrom(process.env)) console.log('The contact form can not send yet. See "Contact form" in README.md.');
+});

@@ -1,3 +1,5 @@
+import { questions } from '@/data/questions';
+import { services } from '@/data/services';
 import { absolute, site } from './site';
 
 /** Describes only what the page itself shows. */
@@ -28,16 +30,23 @@ export function structuredData() {
           email: `mailto:${site.email}`,
           address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'IN' },
           alumniOf: { '@type': 'CollegeOrUniversity', name: 'Government Engineering College, Gandhinagar' },
-          knowsAbout: [
-            'Technical SEO',
-            'On-page SEO',
-            'Off-page SEO',
-            'Content strategy',
-            'Social media marketing',
-            'Full-stack development',
-          ],
+          knowsAbout: [...services.map(({ name }) => name), 'Full-stack development'],
+          makesOffer: services.map(({ name, detail }) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name, description: detail },
+          })),
           sameAs: [site.linkedin, site.github],
         },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': absolute('/#questions'),
+        isPartOf: { '@id': absolute('/#page') },
+        mainEntity: questions.map(({ question, short, more }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: `${short} ${more}` },
+        })),
       },
     ],
   };

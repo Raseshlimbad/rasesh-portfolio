@@ -10,6 +10,8 @@ const line = {
   strokeLinejoin: 'round',
 } as const;
 
+const edge = { stroke: 'currentColor', strokeWidth: 6, strokeLinejoin: 'round' } as const;
+
 /** Each drawing acts out its service as the sign scrolls past. */
 const drawings: Record<Sign, ReactNode> = {
   crawl: (
@@ -76,6 +78,25 @@ const drawings: Record<Sign, ReactNode> = {
           strokeWidth="8"
         />
       ))}
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="38" y="16" width="144" height="76" rx="9" fill="var(--paper)" stroke="currentColor" strokeWidth="6" />
+      <path className={styles.letter} d="M62 74V40h96v34" fill="var(--sign)" {...edge} />
+      <path d="M41 88l50-34h38l50 34" fill="var(--paper)" {...edge} />
+      <path className={styles.flap} d="M41 20l69 42 69-42z" fill="currentColor" {...edge} />
+    </>
+  ),
+  answer: (
+    <>
+      <path
+        d="M20 10h180a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H64L42 94V74H20a10 10 0 0 1-10-10V20a10 10 0 0 1 10-10z"
+        fill="var(--paper)"
+        {...edge}
+      />
+      <path d="M30 28h110M30 58h84" {...line} strokeWidth="5" />
+      <path className={styles.quoted} d="M30 43h146" {...line} strokeWidth="13" />
     </>
   ),
   spanner: (

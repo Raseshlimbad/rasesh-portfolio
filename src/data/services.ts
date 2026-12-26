@@ -1,7 +1,9 @@
-export type Sign = 'crawl' | 'title' | 'links' | 'pen' | 'horn' | 'spanner';
+export type Sign = 'crawl' | 'title' | 'pen' | 'links' | 'horn' | 'mail' | 'answer' | 'spanner';
 
 export interface Service {
   name: string;
+  /** For places where the full name does not fit. */
+  short?: string;
   line: string;
   detail: string;
   sign: Sign;
@@ -26,9 +28,9 @@ export const services: readonly Service[] = [
     done: 'Each page says clearly what it sells.',
   },
   {
-    name: 'Content',
+    name: 'Content writing',
     line: 'Does it answer the question?',
-    detail: 'Content plans, service pages, use-case pages and blog posts, written around what people ask.',
+    detail: 'Content plans, website copy, service pages and blog posts, written around what people search for.',
     sign: 'pen',
     done: 'The words answer what people really ask.',
   },
@@ -40,11 +42,25 @@ export const services: readonly Service[] = [
     done: 'Other websites vouch for you.',
   },
   {
-    name: 'Social media',
+    name: 'Social media management',
+    short: 'Social media',
     line: 'Do you show up every week?',
     detail: 'Monthly calendars, posts, carousels and short videos for LinkedIn, YouTube, X and Facebook.',
     sign: 'horn',
     done: 'People know your name before they search.',
+  },
+  {
+    name: 'Email marketing',
+    line: 'What happens after they leave?',
+    detail: 'Welcome emails, newsletters and follow-ups, written for people who asked to hear from you.',
+    sign: 'mail',
+  },
+  {
+    name: 'AI search (AEO and GEO)',
+    short: 'AI search',
+    line: 'Does ChatGPT know you exist?',
+    detail: 'Clear answers, real facts and structured data, so AI tools can read your pages and quote them.',
+    sign: 'answer',
   },
   {
     name: 'Website fixes',

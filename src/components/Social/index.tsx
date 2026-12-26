@@ -26,15 +26,15 @@ export function Social() {
         <div className="head">
           <h2 id="social-title">From 7 posts a month to 26</h2>
           <p className="lede">
-            A brand that posts once in a while is easy to forget. I took over VGD Technologies’ LinkedIn page in
-            October, planned a month at a time, and made it show up.
+            A brand that posts once in a while is easy to forget. I took over VGD Technologies’ LinkedIn page, planned a
+            month at a time, and in 90 days it was posting almost every day.
           </p>
         </div>
 
         <figure className={styles.posts}>
           <ol role="list">
             {postWindows.map((window) => (
-              <li key={window.label} data-mine={'mine' in window || undefined}>
+              <li key={window.label} data-mine={'mine' in window || undefined} data-cue={`${window.posts} posts`}>
                 <b>{window.posts}</b>
                 <span className={styles.stack} aria-hidden="true">
                   {Array.from({ length: window.posts }, (_, index) => (
@@ -46,8 +46,8 @@ export function Social() {
             ))}
           </ol>
           <figcaption className="small">
-            Posts on the company page in each 30 days, counted on 26 December 2026. Blue is since I took over. About 20
-            of the newest are swipe-through carousels.
+            Posts on the company page in each 30 days. The last three columns are mine. About 20 of the newest posts are
+            swipe-through carousels.
           </figcaption>
         </figure>
 
@@ -68,7 +68,7 @@ export function Social() {
             {pinpointLaunch.videos} how-to videos in {pinpointLaunch.days} days
           </h3>
           <p>
-            Made for PinPoint, starting from nothing on 10 December. Each video teaches one job in under a minute, and
+            Made for PinPoint, starting from nothing. Each video teaches one job in under a minute, and
             sits on the page that answers the same question. On LinkedIn alone, those {pinpointLaunch.days} days brought{' '}
             {pinpointLaunch.shown} impressions, {pinpointLaunch.clicks} clicks and {pinpointLaunch.reactions} reactions.
           </p>

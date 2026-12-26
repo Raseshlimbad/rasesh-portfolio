@@ -1,6 +1,8 @@
 .section {
+  --title: light-dark(var(--ink), var(--gold));
+
   padding-bottom: 0;
-  background: var(--gold);
+  background: light-dark(var(--gold), #33210a);
 }
 
 .posts {
@@ -37,27 +39,27 @@
 .stack i {
   height: clamp(0.6rem, 0.5rem + 0.35vw, 0.85rem);
   border-radius: 0.3rem;
-  background: var(--ink);
+  background: light-dark(var(--ink), #a8895c);
   transition: transform 420ms var(--spring) calc(var(--n) * 12ms);
 }
 
 .posts [data-mine] i {
-  background: var(--cobalt);
+  background: light-dark(var(--cobalt), var(--gold));
 }
 
-/* Pointing at a pile lifts it apart, like a hand of cards. */
+/* Pointing at a pile shuffles it sideways. It never grows, so it can't reach the number above. */
 .posts li:hover i {
-  transform: translateY(calc(var(--n) * -2px)) scaleX(1.06);
+  transform: translateX(calc((mod(var(--n), 3) - 1) * 5%)) scaleX(0.92);
 }
 
 .posts li:active i {
-  transform: translateY(calc(var(--n) * -1px)) scaleX(0.9);
+  transform: translateX(calc((1 - mod(var(--n), 3)) * 5%)) scaleX(0.82);
 }
 
 .when {
   min-height: 2.5em;
   padding-top: 0.35rem;
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--text);
   font-size: clamp(0.8125rem, 0.75rem + 0.25vw, var(--text-s));
   font-weight: 620;
   line-height: 1.2;
@@ -85,7 +87,7 @@
   align-content: space-between;
   padding: 1.5rem 1.6rem 1.25rem;
   border-radius: var(--corner) var(--corner) var(--corner) 0.3rem;
-  background: var(--white);
+  background: light-dark(var(--white), #54391a);
 }
 
 .openings q {
@@ -102,7 +104,7 @@
   margin-top: var(--space-6);
   padding-block: var(--space-5) calc(var(--space-5) + var(--curve));
   overflow: clip;
-  background: var(--cobalt);
+  background: light-dark(var(--cobalt), #151f6b);
   color: var(--white);
 }
 

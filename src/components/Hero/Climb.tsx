@@ -43,7 +43,7 @@ export function Climb() {
           ))}
         </div>
         <ul role="list">
-          {jobs.map(({ name, line }, index) => {
+          {jobs.map(({ name, short = name, line }, index) => {
             const passed = index + 1 >= place;
             return (
               <li
@@ -52,7 +52,7 @@ export function Climb() {
                 style={slot(passed ? index + 2 : index + 1)}
                 data-done={passed || undefined}
               >
-                <strong>{name}</strong>
+                <strong>{short}</strong>
                 <span>{passed ? 'Done' : line}</span>
               </li>
             );
@@ -75,7 +75,7 @@ export function Climb() {
           </>
         ) : finished ? (
           <>
-            <b>{finished.name}:</b> {finished.done}
+            <b>{finished.short ?? finished.name}:</b> {finished.done}
           </>
         ) : (
           'Press your website to move it up. Each step is a job I do.'

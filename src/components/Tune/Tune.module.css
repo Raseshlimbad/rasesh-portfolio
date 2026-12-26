@@ -1,5 +1,5 @@
 .section {
-  background: var(--ink);
+  background: light-dark(var(--ink), #12040f);
   color: var(--white);
 }
 
@@ -27,7 +27,6 @@
   color: var(--ink);
   font-size: var(--text-l);
   font-weight: 700;
-  cursor: pointer;
   transition: transform 500ms var(--spring);
 }
 
@@ -81,7 +80,6 @@
   height: 100%;
   margin: 0;
   opacity: 0;
-  cursor: ew-resize;
   touch-action: pan-y;
 }
 
@@ -126,23 +124,4 @@
 
 .section :global(.story) h3 {
   color: var(--gold);
-}
-
-.odd {
-  margin-top: var(--space-4);
-  padding: 1rem 1.35rem;
-  border-radius: var(--corner);
-  background: var(--pink);
-  color: var(--ink);
-}
-
-.odd summary {
-  font-size: var(--text-l);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.odd p {
-  max-width: 46rem;
-  margin-top: 0.75rem;
 }

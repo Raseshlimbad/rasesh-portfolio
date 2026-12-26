@@ -1,0 +1,157 @@
+.section {
+  --title: light-dark(var(--ink), var(--mint));
+
+  background: light-dark(var(--white), #0a2b2a);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.side h2 {
+  max-width: 6em;
+  color: var(--title);
+}
+
+.glass {
+  display: none;
+}
+
+.lens {
+  fill: light-dark(var(--mint), #14514a);
+  stroke: currentColor;
+  stroke-width: 14;
+}
+
+.list {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.list details {
+  --open: light-dark(var(--mint), #14514a);
+
+  border-radius: var(--corner);
+  background: light-dark(#f7edf3, #123f3c);
+  transition: background-color 260ms;
+  interpolate-size: allow-keywords;
+}
+
+.list details[open] {
+  background: var(--open);
+}
+
+.list details:nth-child(3n + 2) {
+  --open: light-dark(var(--blush), #4a1b3d);
+}
+
+.list details:nth-child(3n) {
+  --open: light-dark(#ffe3a3, #4d3608);
+}
+
+.list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 4rem;
+  padding: 0.9rem clamp(1.1rem, 2vw, 1.6rem) 0.8rem;
+  border-radius: var(--corner);
+  list-style: none;
+}
+
+.list summary::-webkit-details-marker {
+  display: none;
+}
+
+.list h3 {
+  font-size: var(--text-l);
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+.list summary svg {
+  flex: none;
+  width: 1.4rem;
+  transition: transform 480ms var(--spring);
+}
+
+.list summary:hover svg {
+  transform: rotate(90deg);
+}
+
+.list [open] summary svg {
+  transform: rotate(135deg);
+}
+
+.list details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 360ms var(--ease-out),
+    content-visibility 360ms allow-discrete;
+}
+
+.list details[open]::details-content {
+  height: auto;
+}
+
+.answer {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 44rem;
+  padding: 0 clamp(1.1rem, 2vw, 1.6rem) 1.35rem;
+}
+
+.answer strong {
+  font-weight: 720;
+}
+
+@media (min-width: 60rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: var(--space-5);
+  }
+
+  .side {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
+@media (min-width: 60rem) and (min-height: 46rem) {
+  .glass {
+    display: block;
+    width: min(60%, 15rem);
+    margin-top: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Leans as it is read past. */
+    .glass {
+      animation: search linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes search {
+  from {
+    transform: translateX(-10%) rotate(-24deg);
+  }
+
+  to {
+    transform: translateX(45%) rotate(20deg);
+  }
+}

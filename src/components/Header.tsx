@@ -1,5 +1,6 @@
 import { site } from '@/config/site';
 import styles from './Header.module.css';
+import { ThemeSwitch } from './ThemeSwitch';
 import { VisitReport } from './VisitReport';
 
 const links = [
@@ -7,6 +8,7 @@ const links = [
   { label: 'Services', href: '/#services' },
   { label: 'Social', href: '/#social' },
   { label: 'Code', href: '/#code' },
+  { label: 'Questions', href: '/#questions' },
 ];
 
 export function Header() {
@@ -26,6 +28,7 @@ export function Header() {
           Contact
         </a>
       </nav>
+      <ThemeSwitch className={styles.theme} />
     </header>
   );
 }

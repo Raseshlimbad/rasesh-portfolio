@@ -1,4 +1,3 @@
-import { emailAbout } from '@/config/site';
 import { Arrow } from '../Arrow';
 import { Stretch } from '../Stretch';
 import { Climb } from './Climb';
@@ -10,16 +9,18 @@ export function Hero() {
   return (
     <section className={styles.hero} id="top" aria-labelledby="hero-title">
       <div className={`wrap ${styles.grid}`}>
-        <h1 id="hero-title" className={styles.title} aria-label={words.join(' ')}>
-          <Stretch lines={words} wave />
-        </h1>
+        <div className={styles.headline}>
+          <h1 id="hero-title" className={styles.title} aria-label={words.join(' ')} data-cue="Click me">
+            <Stretch lines={words} wave />
+          </h1>
+        </div>
         <div className={styles.words}>
           <p className="lede">
-            I’m Rasesh, a freelance SEO, content and social media specialist in Ahmedabad, India. I find what is holding
-            your website back, and I fix it myself, down to the code.
+            I’m Rasesh, an SEO freelancer in Ahmedabad, India. I do the SEO, the content, the social media and the
+            emails, and I fix the website myself, down to the code.
           </p>
           <p className={styles.actions}>
-            <a className="button" href={emailAbout('My website')}>
+            <a className="button" href="#contact">
               Tell me about your website
               <Arrow />
             </a>

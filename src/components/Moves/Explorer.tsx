@@ -66,7 +66,7 @@ export function Explorer() {
           </button>
         </div>
       </div>
-      <div className={styles.groups} onPointerOver={point} onPointerDown={point} aria-hidden="true">
+      <div className={styles.groups} onPointerOver={point} onPointerDown={point} data-press="" data-cue="Pick a square" aria-hidden="true">
         {moveGroups.map(({ name, moves }, group) => (
           <div key={name} className={styles.group} data-group={group} data-on={move.group === name || undefined}>
             <p>

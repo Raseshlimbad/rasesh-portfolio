@@ -1,8 +1,8 @@
 'use client';
 
-import { months } from '@/data/results';
 import { companyClicks, companyImpressions, firstDay } from '@/data/search';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { MonthTable } from '../Traffic/MonthTable';
 import { barsPath, DAY, HEIGHT } from './bars';
 import { playTune } from './tune';
 import styles from './Tune.module.css';
@@ -21,9 +21,7 @@ type Measure = keyof typeof measures;
 
 const DAYS = companyImpressions.length;
 const start = Date.parse(firstDay);
-const dates = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const dateOf = (day: number) => dates.format(start + day * 86_400_000);
-const monthMarks = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, index) => ({
+const monthMarks = ['Month 1', '2', '3', '4', '5', '6'].map((label, index) => ({
   label,
   day: (Date.UTC(2026, 6 + index, 1) - start) / 86_400_000,
 }));
@@ -80,7 +78,7 @@ export function Player() {
       <div className={styles.plot} style={heard}>
         <p className={styles.reading} aria-hidden="true">
           <strong>{reading}</strong>
-          <span>{dateOf(day)}</span>
+          <span>Day {day + 1}</span>
         </p>
         <svg viewBox={`0 0 ${DAYS * DAY} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
           <path d={path} className={styles.ahead} />
@@ -99,7 +97,7 @@ export function Player() {
           max={DAYS - 1}
           value={day}
           aria-label="Day"
-          aria-valuetext={`${dateOf(day)}: ${reading}`}
+          aria-valuetext={`Day ${day + 1}: ${reading}`}
           onPointerMove={(event) => {
             if (event.pointerType !== 'mouse' || playing) return;
             const box = event.currentTarget.getBoundingClientRect();
@@ -118,27 +116,7 @@ export function Player() {
           ))}
         </div>
       </div>
-      <details className="wrap numbers">
-        <summary>See it as a table</summary>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">2026</th>
-              <th scope="col">Times shown</th>
-              <th scope="col">Clicks</th>
-            </tr>
-          </thead>
-          <tbody>
-            {months.map(({ name, shown, clicks }) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                <td>{shown.toLocaleString('en-IN')}</td>
-                <td>{clicks}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
+      <MonthTable />
     </div>
   );
 }

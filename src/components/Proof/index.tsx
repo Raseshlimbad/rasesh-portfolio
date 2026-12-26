@@ -1,4 +1,3 @@
-import { emailAbout } from '@/config/site';
 import { Arrow } from '../Arrow';
 import styles from './Proof.module.css';
 import { Tiles } from './Tiles';
@@ -11,17 +10,17 @@ export function Proof() {
         <div className="head">
           <h2 id="results-title">What six months of work did</h2>
           <p className="lede">
-            One software company and its app. I do the SEO, the content and the social media for both. The circles are
-            drawn to scale.
+            One software company and its phone app. I do the SEO, the content and the social media for both. The circles
+            are drawn to scale.
           </p>
         </div>
         <Tiles />
         <div className={styles.foot}>
           <p className="small">
-            From Google Search Console and LinkedIn, exported on 26 December 2026. December is short: it stops at the
-            24th, and it is still ahead.
+            Counted in Google Search Console and on LinkedIn. Month 6 is not finished: only its first 24 days are in
+            here, and it is already ahead.
           </p>
-          <a className="button" href={emailAbout('Results like these for my website')}>
+          <a className="button" href="#contact">
             I want this for my website
             <Arrow />
           </a>

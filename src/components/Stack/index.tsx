@@ -36,7 +36,7 @@ export function Stack() {
             return (
               <article key={slug} className={styles.project} data-project={slug} aria-label={name}>
                 <p className={styles.summary}>{summary}</p>
-                <div className={styles.stage} style={{ '--count': layers.length } as CSSProperties}>
+                <div className={styles.stage} style={{ '--count': layers.length } as CSSProperties} data-cue="Pull a layer">
                   <div className={styles.model}>
                     {layers.map(({ part, tools }, index) => (
                       <div

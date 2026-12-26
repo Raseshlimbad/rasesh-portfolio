@@ -2,6 +2,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Pointer } from '@/components/Pointer';
 import { indexable, origin, site } from '@/config/site';
+import { themeColors, themeScript } from '@/lib/theme';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
@@ -40,11 +41,15 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#ff5595' };
+export const viewport: Viewport = { themeColor: themeColors };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={anek.variable}>
+    // The script below sets the theme on this element before React arrives.
+    <html lang="en" className={anek.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

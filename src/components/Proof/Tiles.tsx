@@ -3,7 +3,7 @@
 import { results } from '@/data/results';
 import { calm } from '@/lib/motion';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Count } from './Count';
+import { Count } from '../Count';
 import styles from './Proof.module.css';
 
 const times = (before: number, after: number) => `${(after / before).toFixed(1)}×`;
@@ -58,16 +58,16 @@ export function Tiles() {
               style={{ '--share': Math.sqrt(before.value / after.value) } as CSSProperties}
               onClick={() => pick(!now)}
             >
-              <div className={styles.tile} data-lean="">
-                <span className={styles.circle} aria-hidden="true">
-                  <i />
-                  <i />
-                </span>
+              <div className={styles.tile} data-lean="" data-press="" data-cue={now ? 'Show before' : 'Show now'}>
                 <div className={styles.name}>
                   <h3>{what}</h3>
                   <p>{site}</p>
                 </div>
                 <p className={styles.times}>{times(before.value, after.value)}</p>
+                <span className={styles.circle} aria-hidden="true">
+                  <i />
+                  <i />
+                </span>
                 <p className={styles.value}>
                   <strong>
                     <Count value={shown.value} />

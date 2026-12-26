@@ -45,3 +45,22 @@ export function celebrate(x: number, y: number) {
   });
   void Promise.allSettled(pieces).then(() => box.remove());
 }
+
+/** A jump that travels outwards from the place that was pressed. */
+export function jump(things: Iterable<Element>, x: number, y: number, reach = 700) {
+  if (calm()) return;
+  const places = Array.from(things, (thing) => ({ thing, box: thing.getBoundingClientRect() }));
+  for (const { thing, box } of places) {
+    const away = Math.hypot(box.left + box.width / 2 - x, box.top + box.height / 2 - y);
+    const force = 1 - away / reach;
+    if (force <= 0) continue;
+    thing.animate(
+      [
+        { translate: '0 0', scale: 1 },
+        { translate: `0 ${-26 * force}px`, scale: 1 + 0.35 * force, offset: 0.35, easing: 'ease-in-out' },
+        { translate: '0 0', scale: 1 },
+      ],
+      { duration: 520, delay: away * 0.9, easing: 'ease-out' },
+    );
+  }
+}
