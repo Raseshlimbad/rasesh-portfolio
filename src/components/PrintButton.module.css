@@ -1,6 +1,0 @@
-/* Printing needs script, so the button only appears with it. */
-@media (scripting: none) {
-  .print {
-    display: none;
-  }
-}

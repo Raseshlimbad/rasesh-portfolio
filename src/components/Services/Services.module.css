@@ -1,0 +1,267 @@
+.section {
+  padding-block: var(--space-6);
+  overflow: clip;
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  align-items: end;
+}
+
+.head h2 {
+  max-width: 8em;
+  color: var(--gold);
+}
+
+.signs {
+  display: grid;
+  gap: 0 clamp(1.25rem, 3vw, 2.75rem);
+  margin-top: var(--space-4);
+}
+
+/* Each row hangs from its own rail. */
+.signs li {
+  position: relative;
+  padding-top: 3.25rem;
+  border-top: 7px solid var(--ink);
+  margin-bottom: var(--space-4);
+}
+
+.board {
+  --paper: var(--white);
+
+  position: relative;
+  height: 100%;
+  padding: 1.4rem 1.6rem 1.5rem;
+  border: 5px solid var(--ink);
+  background: var(--sign);
+  color: var(--ink);
+  transform-origin: 50% -3.25rem;
+  transition: transform 500ms var(--ease-out);
+}
+
+/* Hung by hand, so none is quite level. */
+.signs li:nth-child(3n + 1) .board {
+  transform: rotate(-0.9deg);
+}
+
+.signs li:nth-child(3n) .board {
+  transform: rotate(0.7deg);
+}
+
+/* The two ropes. */
+.board::before {
+  position: absolute;
+  right: 14%;
+  bottom: 100%;
+  left: 14%;
+  height: 3.45rem;
+  border-inline: 4px solid var(--ink);
+  content: '';
+}
+
+.signs [data-sign='crawl'] .board {
+  --sign: var(--mint);
+
+  border-radius: 0.6rem;
+}
+
+.signs [data-sign='title'] .board {
+  --sign: var(--gold);
+
+  border-radius: 2.6rem 2.6rem 0.4rem 0.4rem;
+}
+
+.signs [data-sign='links'] .board {
+  --sign: var(--white);
+  --paper: var(--gold);
+
+  border-radius: 0.4rem 0.4rem 2.6rem 2.6rem;
+}
+
+.signs [data-sign='pen'] .board {
+  --sign: var(--blush);
+
+  border-radius: 0 2.6rem 0 2.6rem;
+}
+
+.signs [data-sign='horn'] .board {
+  --sign: var(--pink);
+
+  border-radius: 2.6rem;
+}
+
+.signs [data-sign='spanner'] .board {
+  --sign: var(--lime);
+
+  border-radius: 2.6rem 0 2.6rem 0;
+}
+
+.drawing {
+  width: min(100%, 13rem);
+  margin-bottom: 1.1rem;
+  overflow: visible;
+}
+
+.line {
+  margin-block: 0.2rem 0.6rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.tools {
+  color: var(--blush);
+}
+
+@media (min-width: 40rem) {
+  .signs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .head {
+    grid-template-columns: 1fr minmax(0, 28rem);
+  }
+
+  .signs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signs li:hover .board.board {
+    transform: rotate(2.2deg);
+  }
+
+  @supports (animation-timeline: view()) {
+    .signs li {
+      view-timeline: --sign;
+    }
+
+    .crawler,
+    .typed,
+    .linkLeft,
+    .linkRight,
+    .written,
+    .pen,
+    .sound,
+    .spanner {
+      animation: linear both;
+      animation-timeline: --sign;
+      animation-range: entry 55% cover 62%;
+    }
+
+    .crawler {
+      animation-name: crawl;
+    }
+
+    .typed {
+      animation-name: type;
+      transform-origin: 28px 0;
+    }
+
+    .linkLeft {
+      animation-name: link-left;
+    }
+
+    .linkRight {
+      animation-name: link-right;
+    }
+
+    .written {
+      stroke-dasharray: 1;
+      animation-name: write;
+    }
+
+    .pen {
+      animation-name: pen;
+    }
+
+    .sound {
+      animation-name: sound;
+    }
+
+    .sound:nth-of-type(3) {
+      animation-range: entry 80% cover 66%;
+    }
+
+    .sound:nth-of-type(4) {
+      animation-range: entry 100% cover 70%;
+    }
+
+    .spanner {
+      transform-origin: 60px 50px;
+      animation-name: turn;
+    }
+  }
+}
+
+@keyframes crawl {
+  to {
+    transform: translateX(152px);
+  }
+}
+
+@keyframes type {
+  from {
+    transform: scaleX(0.05);
+  }
+}
+
+@keyframes link-left {
+  from {
+    transform: translateX(-36px);
+  }
+}
+
+@keyframes link-right {
+  from {
+    transform: translateX(36px);
+  }
+}
+
+@keyframes write {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pen {
+  from {
+    transform: translate(-146px, 16px);
+  }
+
+  25% {
+    transform: translate(-112px, -12px);
+  }
+
+  50% {
+    transform: translate(-72px, 6px);
+  }
+
+  75% {
+    transform: translate(-32px, 4px);
+  }
+}
+
+@keyframes sound {
+  from {
+    opacity: 0.12;
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(38deg);
+  }
+}

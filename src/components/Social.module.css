@@ -1,0 +1,256 @@
+.section {
+  padding-top: calc(var(--space-6) + 2.5rem);
+  background: var(--gold);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.head h2 {
+  max-width: 8em;
+}
+
+.posts {
+  margin-top: var(--space-4);
+}
+
+.posts ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  gap: clamp(0.4rem, 1.6vw, 1.5rem);
+}
+
+.posts li {
+  display: grid;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.posts b {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+
+/* One slip of paper for each post. */
+.stack i {
+  height: clamp(0.6rem, 0.5rem + 0.35vw, 0.85rem);
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.posts [data-mine] i {
+  background: var(--pink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.stack i:nth-child(3n) {
+  transform: translateX(3px) rotate(0.7deg);
+}
+
+.stack i:nth-child(4n) {
+  transform: translateX(-3px) rotate(-0.8deg);
+}
+
+.when {
+  min-height: 2.5em;
+  padding-top: 0.35rem;
+  border-top: 3px solid var(--ink);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, var(--text-s));
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+.posts figcaption {
+  max-width: 44rem;
+  margin-top: var(--space-1);
+}
+
+.sub {
+  max-width: 24ch;
+  margin-top: var(--space-5);
+}
+
+.openings {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.openings a {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  align-content: space-between;
+  height: 100%;
+  padding: 1.35rem 1.5rem 1.15rem;
+  border-radius: 1.4rem 1.4rem 1.4rem 0;
+  background: var(--white);
+  text-decoration: none;
+  transition: transform 220ms var(--ease-out);
+}
+
+.openings a:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.openings q {
+  font-size: var(--text-l);
+  font-weight: 640;
+  line-height: 1.28;
+}
+
+.openings span {
+  font-size: var(--text-s);
+  text-decoration: underline;
+}
+
+.cinema {
+  margin-top: var(--space-6);
+  padding-block: var(--space-5);
+  overflow: clip;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.launch {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  align-items: end;
+}
+
+.launch h3 {
+  max-width: 18ch;
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.launch p {
+  max-width: var(--measure);
+}
+
+.reels {
+  display: grid;
+  gap: 1rem;
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.reel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.5rem var(--gutter);
+  scrollbar-width: none;
+}
+
+.reel li {
+  flex: 0 0 clamp(14rem, 23vw, 20rem);
+}
+
+.reel a {
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--text-s);
+  font-weight: 620;
+  text-decoration: none;
+}
+
+.reel img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.7rem;
+  transition: transform 220ms var(--ease-out);
+}
+
+.reel a:hover img {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.reel a:hover span {
+  color: var(--gold);
+}
+
+@media (min-width: 60rem) {
+  .launch {
+    grid-template-columns: 1fr minmax(0, 28rem);
+  }
+
+  /* The early stacks are short, so the heading takes the room above them. */
+  .posts {
+    margin-top: -9rem;
+  }
+
+  .stack i {
+    height: 1.05rem;
+  }
+
+  .head p {
+    max-width: 30rem;
+  }
+
+  .openings {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stack i {
+      animation: drop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* The two rows slide past each other as the page scrolls. */
+    @media (min-width: 60rem) and (hover: hover) {
+      .reel {
+        width: max-content;
+        overflow: visible;
+        animation: slide linear both;
+        animation-timeline: view();
+      }
+
+      .reel[data-back] {
+        animation-name: slide-back;
+      }
+    }
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+@keyframes slide-back {
+  from {
+    transform: translateX(calc(100vw - 100%));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}

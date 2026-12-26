@@ -1,27 +1,16 @@
-/**
- * Stops a production build while dummy content is still on a page,
- * so unfinished claims can't be published by accident.
- */
-import { readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+/** Stops a production build while the figures on the page are not cleared for publishing. */
+import { readFile } from 'node:fs/promises';
 
-const OUT = 'out';
-/** Matches the attribute that every piece of placeholder content carries. */
-const PLACEHOLDER = /<[a-z]+[^>]*\sdata-placeholder[\s=>]/;
-
-const files = (await readdir(OUT, { recursive: true })).filter((file) => file.endsWith('.html'));
-const unfinished = [];
-for (const file of files) {
-  if (PLACEHOLDER.test(await readFile(join(OUT, file), 'utf8'))) unfinished.push(file);
-}
+const page = await readFile('out/index.html', 'utf8');
+const unapproved = /<main[^>]*\sdata-unapproved[\s=>]/.test(page);
 
 if (process.env.SITE_INDEXABLE !== 'true') {
   console.log('Test build: search engines are told not to index it.');
-  console.log(`Pages with placeholders: ${unfinished.length} of ${files.length}.`);
+  if (unapproved) console.log('The figures still need approval before a production build.');
 } else if (!process.env.SITE_URL) {
   console.error('SITE_URL must be set for a production build.');
   process.exit(1);
-} else if (unfinished.length > 0) {
-  console.error(`Replace the placeholders first: ${unfinished.join(', ')}`);
+} else if (unapproved) {
+  console.error('Get the figures approved, then set figuresApproved in src/config/site.ts.');
   process.exit(1);
 }

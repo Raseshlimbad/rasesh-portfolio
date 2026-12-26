@@ -1,0 +1,139 @@
+.board {
+  padding-block: calc(var(--space-6) + 2.5rem) var(--space-6);
+  background: var(--green);
+  color: var(--white);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  align-items: end;
+}
+
+.head h2 {
+  color: var(--gold);
+}
+
+.rows {
+  margin-top: var(--space-4);
+  border-top: 3px dashed rgb(255 255 255 / 0.4);
+}
+
+.row {
+  display: grid;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  padding-block: 1.35rem 1.15rem;
+  border-bottom: 3px dashed rgb(255 255 255 / 0.4);
+}
+
+.site {
+  color: var(--mint);
+}
+
+.pair {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pair > div {
+  display: grid;
+  grid-template-columns: 9.5rem 5rem 1fr;
+  align-items: center;
+  column-gap: 0.75rem;
+  line-height: 1.25;
+}
+
+.pair dt {
+  font-size: var(--text-s);
+}
+
+.pair dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.before,
+.after {
+  height: 0.85rem;
+  border-radius: 0 4px 4px 0;
+  transform-origin: 0 50%;
+}
+
+.before {
+  width: max(3px, calc(var(--part) * 100%));
+  background: var(--mint);
+}
+
+.after {
+  background: var(--gold);
+}
+
+.times {
+  font-family: var(--display);
+  font-size: clamp(3.25rem, 2.4rem + 3.4vw, 6rem);
+  line-height: 0.95;
+  color: var(--gold);
+}
+
+.source {
+  max-width: 44rem;
+  margin-top: var(--space-3);
+  color: var(--mint);
+}
+
+@media (min-width: 60rem) {
+  .head {
+    grid-template-columns: auto minmax(0, 30rem);
+    justify-content: space-between;
+  }
+
+  .row {
+    grid-template-columns: 17rem minmax(0, 1fr) 16rem;
+  }
+
+  .times {
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .after {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 38%;
+    }
+
+    .times {
+      transform-origin: 0 60%;
+      animation: shout linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+    }
+  }
+}
+
+@media (min-width: 60rem) {
+  .times {
+    transform-origin: 100% 60%;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(var(--part));
+  }
+}
+
+@keyframes shout {
+  from {
+    transform: scale(0.45);
+  }
+
+  75% {
+    transform: scale(1.12) rotate(-3deg);
+  }
+}

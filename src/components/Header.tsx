@@ -1,24 +1,28 @@
-import { navigation } from '@/config/navigation';
 import { site } from '@/config/site';
 import styles from './Header.module.css';
-import { NavLink } from './NavLink';
+
+const links = [
+  { label: 'Results', href: '/#results' },
+  { label: 'Social', href: '/#social' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Code', href: '/#code' },
+];
 
 export function Header() {
   return (
-    <header className={`wrap ${styles.header}`}>
-      <NavLink href="/" className={styles.name}>
+    <header className={styles.header}>
+      <a className={styles.name} href="/">
         {site.name}
-      </NavLink>
-      <nav aria-label="Main" className="no-print">
-        <ul role="list" className={styles.list}>
-          {navigation.map(({ label, href }) => (
-            <li key={href}>
-              <NavLink href={href} className={styles.link}>
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+      </a>
+      <nav aria-label="Main" className={styles.nav}>
+        {links.map(({ label, href }) => (
+          <a key={href} className={styles.link} href={href}>
+            {label}
+          </a>
+        ))}
+        <a className={styles.contact} href="/#contact">
+          Contact
+        </a>
       </nav>
     </header>
   );

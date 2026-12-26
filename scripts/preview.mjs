@@ -14,10 +14,11 @@ const TYPES = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.xml': 'application/xml',
 };
-const ALREADY_COMPRESSED = new Set(['.png', '.woff2']);
+const ALREADY_COMPRESSED = new Set(['.png', '.webp', '.woff2']);
 
 async function findFile(pathname) {
   const path = join(ROOT, normalize(decodeURIComponent(pathname)));
@@ -39,9 +40,7 @@ createServer(async (request, response) => {
 
     response.writeHead(found ? 200 : 404, {
       'Content-Type': TYPES[type] ?? 'application/octet-stream',
-      'Cache-Control': pathname.startsWith('/_next/static/')
-        ? 'public, max-age=31536000, immutable'
-        : 'no-cache',
+      'Cache-Control': pathname.startsWith('/_next/static/') ? 'public, max-age=31536000, immutable' : 'no-cache',
       ...(compress && { 'Content-Encoding': 'gzip' }),
     });
     response.end(compress ? gzipSync(body) : body);

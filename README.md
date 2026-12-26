@@ -1,6 +1,8 @@
 # Rasesh Limbad: portfolio
 
-Source for my personal portfolio site. Static pages built with [Next.js](https://nextjs.org/) and React, with CSS Modules and TypeScript.
+Source for my portfolio, a one-page site about SEO, content and social media. Built with [Next.js](https://nextjs.org/), React and TypeScript, exported as plain files.
+
+The idea comes from a Gujarati saying, _bole tena bor vechay_: the seller who calls out sells the berries. In the opening cart, one berry is 100 times shown on Google.
 
 ## Run it
 
@@ -18,18 +20,20 @@ npm run preview    # serve the build
 
 | Path | What it holds |
 | --- | --- |
-| `src/app` | One folder per page, plus the sitemap and robots.txt |
-| `src/content/work` | Case studies: details in `index.ts`, stories in MDX |
-| `src/data` | Services, projects, the sample page's faults and the fix log |
+| `src/data` | Every figure, post, video, service and project on the page |
+| `src/components/Stall` | The cart: drawing, berry simulation and month dial |
+| `src/components/VoiceNote` | Daily search data as bars, and the tune made from it |
+| `src/components/Shutters` | Indexed pages as a street of shops |
+| `src/components/Moves.tsx` | Old addresses and where they forward to |
 | `src/config` | Name, links, contact details, metadata and structured data |
-| `src/components` | Page parts, including the noticing lens |
-| `src/hooks` | Live measurements for the site report |
-| `scripts/check-export.mjs` | Blocks a production build while placeholders remain |
+| `scripts/check-export.mjs` | Blocks a production build until the figures are approved |
 
-Most components render at build time. Only the lens, the site report, the navigation links and the print button run code in the browser.
+There is no animation or chart library. Drawings are SVG made at build time, scroll motion is CSS, and the berries are a small simulation on a canvas. Only the cart, the player and the street run code in the browser. All of it has a still version for people who ask for less motion, and the figures are in the HTML without JavaScript.
 
 ## Test and production builds
 
-Every build tells search engines not to index it, unless `SITE_INDEXABLE=true` and `SITE_URL` are set. That production build fails if a page still has placeholder content. See `.env.example`.
+Every build tells search engines not to index it, unless `SITE_INDEXABLE=true` and `SITE_URL` are set. See `.env.example`.
 
-The Anek typeface is used under the SIL Open Font License, in `src/assets/fonts/OFL.txt`.
+## Fonts
+
+Mogra and Anek are used under the SIL Open Font License. The licences are in `src/assets/fonts`.

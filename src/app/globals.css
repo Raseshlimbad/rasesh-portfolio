@@ -3,21 +3,26 @@
 :root {
   color-scheme: light;
 
-  --ground: #e4ebe1;
-  --surface: #f3f7f1;
-  --ink: #12231b;
-  --ink-soft: #3f5449;
-  --line: #b9c7ba;
-  /* The correcting pencil. Only used for things that were noticed. */
-  --pencil: #b8143a;
-  --pencil-on-dark: #ff93a3;
+  /* Painted-cart colours. Each section takes one as its ground. */
+  --ink: #2b0a24;
+  --pink: #ff5595;
+  --gold: #ffc02e;
+  --mint: #bfebdd;
+  --cobalt: #2340c4;
+  --green: #0d4a38;
+  --lime: #c9de3f;
+  --russet: #a63d1c;
+  --white: #ffffff;
+  --blush: #ffdbe9;
+
+  --display: var(--font-mogra), Georgia, serif;
 
   --text-s: 0.9375rem;
   --text-m: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
-  --text-l: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  --text-xl: clamp(1.5rem, 1.3rem + 1vw, 2.125rem);
-  --text-2xl: clamp(2rem, 1.55rem + 2.2vw, 3.375rem);
-  --text-3xl: clamp(2.625rem, 1.6rem + 4.9vw, 6.25rem);
+  --text-l: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --text-2xl: clamp(2.5rem, 1.6rem + 3.9vw, 5.25rem);
+  --text-3xl: clamp(3.5rem, 1.5rem + 8.4vw, 9rem);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -26,10 +31,9 @@
   --space-5: 4rem;
   --space-6: clamp(4.5rem, 3rem + 6vw, 8.5rem);
 
-  --page: 78rem;
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --measure: 38rem;
-  --radius: 4px;
+  --page: 84rem;
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --measure: 36rem;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -61,47 +65,54 @@
     padding: 0;
     list-style: none;
   }
+
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: var(--space-3);
+    scroll-padding-top: 4.5rem;
   }
 
   body {
-    background: var(--ground);
+    background: var(--ink);
     color: var(--ink);
     font-family: var(--font-anek);
     font-size: var(--text-m);
-    line-height: 1.55;
+    line-height: 1.5;
     overflow-wrap: break-word;
   }
 
   h1,
-  h2,
-  h3 {
-    font-stretch: 85%;
-    font-weight: 640;
-    line-height: 1.08;
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
     text-wrap: balance;
   }
 
   h1 {
     font-size: var(--text-3xl);
-    letter-spacing: -0.025em;
-    line-height: 0.98;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
   }
 
   h2 {
     font-size: var(--text-2xl);
-    letter-spacing: -0.018em;
+    line-height: 1;
   }
 
   h3 {
     font-size: var(--text-xl);
-    letter-spacing: -0.01em;
+    font-stretch: 90%;
+    font-weight: 740;
+    line-height: 1.12;
+    text-wrap: balance;
   }
 
   p,
@@ -112,25 +123,19 @@
 
   a {
     color: inherit;
-    text-decoration-color: var(--pencil);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
-    transition: text-underline-offset 160ms var(--ease-out);
-  }
-
-  a:hover {
-    text-underline-offset: 0.32em;
   }
 
   :focus-visible {
-    outline: 3px solid var(--pencil);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 3px;
   }
 
   ::selection {
     background: var(--ink);
-    color: var(--ground);
+    color: var(--gold);
   }
 }
 
@@ -140,38 +145,34 @@
     margin-inline: auto;
   }
 
-  .section {
-    padding-block: var(--space-6);
-  }
-
   .lede {
     max-width: var(--measure);
     font-size: var(--text-l);
     line-height: 1.42;
-    color: var(--ink-soft);
   }
 
-  .prose {
-    max-width: var(--measure);
+  .small {
+    font-size: var(--text-s);
+    line-height: 1.45;
   }
 
-  .prose > * + * {
-    margin-top: var(--space-2);
-  }
-
-  .prose > h2 {
-    margin-top: var(--space-5);
-    font-size: var(--text-xl);
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .skip-link {
-    position: absolute;
-    z-index: 10;
+    position: fixed;
+    z-index: 20;
     top: 0;
     left: var(--gutter);
     padding: 0.6rem 1rem;
     background: var(--ink);
-    color: var(--ground);
+    color: var(--gold);
     transform: translateY(-110%);
   }
 
@@ -183,96 +184,112 @@
     outline: none;
   }
 
+  /* A painted wooden button: it sits on its own shadow and presses down. */
   .button {
     display: inline-flex;
     align-items: center;
-    min-height: 3rem;
-    padding: 0.55rem 1.35rem 0.45rem;
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
+    gap: 0.6rem;
+    min-height: 3.1rem;
+    padding: 0.6rem 1.35rem 0.5rem;
+    border: 0;
+    border-radius: 0.6rem;
     background: var(--ink);
-    color: var(--ground);
-    font-weight: 600;
+    color: var(--white);
+    font-weight: 680;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 160ms var(--ease-out);
+    box-shadow: 0 5px 0 var(--button-edge, #7d1c4b);
+    transition:
+      transform 120ms var(--ease-out),
+      box-shadow 120ms var(--ease-out);
   }
 
   .button:hover {
     transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--button-edge, #7d1c4b);
   }
 
   .button:active {
-    transform: translateY(0);
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--button-edge, #7d1c4b);
   }
 
-  .button--quiet {
-    background: transparent;
-    color: inherit;
+  /* Radio buttons drawn as a row of painted tabs. */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
-  /* Dummy content. It must look unfinished, never like a real claim. */
-  [data-placeholder]:not(figure) {
-    padding: 0.1em 0.45em;
-    border: 1px dashed var(--ink-soft);
-    border-radius: var(--radius);
-    color: var(--ink-soft);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-
-  p[data-placeholder] {
-    padding: 0.7rem 0.9rem;
-  }
-
-  p[data-placeholder]::before {
-    content: 'Placeholder: ';
+  .tabs label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem 0.3rem;
+    border: 2px solid currentColor;
+    border-radius: 2rem;
     font-weight: 640;
+    cursor: pointer;
+  }
+
+  .tabs input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .tabs label:has(:focus-visible) {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* The tables behind the charts. */
+  .numbers summary {
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-weight: 640;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .numbers table {
+    margin-top: var(--space-1);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .numbers :is(th, td) {
+    padding: 0.35rem 1.5rem 0.35rem 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    text-align: left;
+  }
+
+  .numbers td {
+    text-align: right;
+  }
+
+  .lost {
+    display: grid;
+    align-content: center;
+    gap: var(--space-3);
+    min-height: 100svh;
+    color: var(--pink);
+  }
+
+  .lost .button {
+    background: var(--gold);
+    color: var(--ink);
   }
 }
 
-/* Headings settle into place as they enter. Transform only, so text is
-   never invisible and scrolling never triggers layout. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .settle {
-      animation: settle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-  }
-
-  /* A project's picture travels from the list to its case study. */
-  ::view-transition-group(.morph) {
-    animation-duration: 380ms;
-    animation-timing-function: var(--ease-out);
-  }
-
-  ::view-transition-old(.page-out) {
-    animation: page-out 110ms ease-in both;
-  }
-
-  ::view-transition-new(.page-in) {
-    animation: page-in 260ms var(--ease-out) 60ms both;
-  }
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: translateY(2.5rem);
+  html {
+    scroll-behavior: smooth;
   }
 }
 
@@ -280,30 +297,7 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-@media print {
-  :root {
-    --ground: #fff;
-    --surface: #fff;
-    --ink-soft: #333;
-  }
-
-  body {
-    font-size: 10.5pt;
-    line-height: 1.4;
-  }
-
-  .no-print {
-    display: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

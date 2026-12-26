@@ -1,32 +1,34 @@
-export interface Project {
-  name: string;
-  kind: string;
-  summary: string;
-  stack: string;
-  art: 'slides' | 'chart' | 'board';
-}
-
-/** Short entries from the resume. Each needs a demo or real screenshots before launch. */
-export const projects: readonly Project[] = [
+/** Built before or beside the marketing work. */
+export const projects = [
   {
     name: 'PresAI',
-    kind: 'AI presentation builder',
-    summary: 'Writes a presentation from a prompt, then lets you edit it quickly.',
+    summary: 'Type a topic and it writes the outline, then the slides. You pick a theme, edit and present.',
     stack: 'Next.js, PostgreSQL, Zustand, Clerk, Stripe, Cloudinary',
-    art: 'slides',
+    image: 'presai',
+    alt: 'PresAI theme picker, with three sample slides beside a list of colour themes',
   },
   {
-    name: 'Aivora',
-    kind: 'AI chatbot for data',
-    summary: 'Reads your data and answers with charts, using Redis caching to keep responses quick.',
-    stack: 'React, Node.js, Redis, Gemini API, PostgreSQL',
-    art: 'chart',
+    name: 'InBlog',
+    summary: 'A blog with sign-in, profiles, comments and likes, plus an admin dashboard to run it all.',
+    stack: 'MongoDB, Express, React, Node.js',
+    image: 'inblog',
+    alt: 'InBlog search page, with filters on the left and article cards on the right',
   },
+] as const;
+
+export const otherProjects = [
+  { name: 'Aivora', summary: 'A chatbot that reads your data and answers with charts. React, Node.js, Redis, Gemini.' },
+  { name: 'EventLo', summary: 'Events and tasks for a team, synced live. Next.js, PostgreSQL, Socket.io, Stripe.' },
+  { name: 'Kanso', summary: 'An offline habit and journal app for Android. Flutter, built with AI assistance.' },
+] as const;
+
+export const path = [
   {
-    name: 'EventLo',
-    kind: 'Event management platform',
-    summary: 'Helps a team manage events and tasks together, with changes synced in real time.',
-    stack: 'Next.js, Express, PostgreSQL, Socket.io, Redux, Stripe',
-    art: 'board',
+    when: '2021 to 2025',
+    what: 'B.E. in Information Technology',
+    where: 'Government Engineering College, Gandhinagar',
   },
-];
+  { when: '2024', what: 'Web development intern', where: 'TatvaSoft' },
+  { when: '2025', what: 'Full-stack development', where: 'Codage Habitation' },
+  { when: 'July 2026 to now', what: 'SEO and digital marketing', where: 'VGD Technologies' },
+] as const;

@@ -1,0 +1,110 @@
+.section {
+  padding-block: var(--space-6);
+  background: var(--blush);
+}
+
+.head h2 {
+  color: var(--russet);
+}
+
+.head p {
+  max-width: 44rem;
+  margin-top: var(--space-2);
+}
+
+.projects {
+  display: grid;
+  gap: var(--space-4) clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: var(--space-4);
+}
+
+.projects img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.1rem;
+  border: 5px solid var(--ink);
+  border-radius: 0.9rem;
+}
+
+.others {
+  display: grid;
+  gap: var(--space-3) clamp(1.5rem, 4vw, 3.5rem);
+  margin-block: var(--space-4) var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--ink);
+}
+
+.others h3 {
+  font-size: var(--text-l);
+}
+
+.projects h3,
+.others h3 {
+  margin-bottom: 0.35rem;
+}
+
+.projects p + p {
+  margin-top: 0.5rem;
+}
+
+.roadTitle {
+  margin-top: var(--space-5);
+}
+
+/* A road with a stop for each step. */
+.road {
+  display: grid;
+  gap: 0;
+  margin-top: var(--space-2);
+}
+
+.road li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  padding: 0 0 1.5rem 2rem;
+  border-left: 5px dashed var(--russet);
+  line-height: 1.35;
+}
+
+.road li::before {
+  position: absolute;
+  top: 0;
+  left: calc(-0.7rem - 2.5px);
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--blush);
+  content: '';
+}
+
+.road li:last-child::before {
+  background: var(--pink);
+}
+
+@media (min-width: 60rem) {
+  .projects {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .others {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .road {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: var(--space-3);
+  }
+
+  .road li {
+    padding: 1.6rem 1.5rem 0 0;
+    border-top: 5px dashed var(--russet);
+    border-left: 0;
+  }
+
+  .road li::before {
+    top: calc(-0.7rem - 2.5px);
+    left: 0;
+  }
+}
